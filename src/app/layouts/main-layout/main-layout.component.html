@@ -1,0 +1,20 @@
+<div class="flex h-screen bg-gray-50 text-gray-800 font-sans text-[13px] leading-tight overflow-hidden">
+
+  <!-- 🟦 Sidebar -->
+  <div class="w-56 flex-shrink-0" *ngIf="!esEstudianteForm">
+    <app-sidebar></app-sidebar>
+  </div>
+
+  <!-- 🟨 Tools panel -->
+  <div class="w-48 flex-shrink-0 border-r bg-gray-50" *ngIf="!esPerfil && !esEstudianteForm">
+    <app-tools-panel></app-tools-panel>
+  </div>
+
+  <!-- 🟩 Panel principal -->
+  <div class="flex-1 flex flex-col bg-gray-50 overflow-hidden">
+    <app-topbar *ngIf="!esEstudianteForm"></app-topbar>
+    <main class="flex-1 overflow-y-auto p-3">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

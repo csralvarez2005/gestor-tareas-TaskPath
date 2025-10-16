@@ -1,0 +1,106 @@
+<header class="flex items-center justify-between bg-white border-b px-3 py-2 text-[13px] leading-tight">
+  <!-- Botones de vista -->
+  <div class="flex items-center gap-1.5">
+    <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-[12px] font-medium">
+      + Crear
+    </button>
+    <button class="text-[12px] font-medium px-2 py-1 border rounded-md hover:bg-gray-50">
+      Tabla
+    </button>
+    <button class="text-[12px] font-medium px-2 py-1 border rounded-md hover:bg-gray-50">
+      Tablero Kanban
+    </button>
+  </div>
+
+  <!-- Sección derecha -->
+  <div class="flex items-center gap-3 relative">
+    <!-- Buscar -->
+    <div class="relative">
+      <svg class="w-3.5 h-3.5 absolute left-2 top-2 text-gray-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="8" />
+        <path d="m21 21-4.35-4.35" />
+      </svg>
+      <input
+        type="text"
+        placeholder="Buscar"
+        class="border rounded-md pl-7 pr-2 py-1 text-[12px] outline-none focus:ring-1 focus:ring-blue-400 focus:border-blue-400 w-36">
+    </div>
+
+    <!-- Campanita -->
+    <button class="relative p-1 hover:bg-gray-100 rounded-md">
+      <svg class="w-4 h-4 text-gray-600 hover:text-blue-600" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3c0 .386-.146 .758-.405 1.041L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+      </svg>
+      <span class="absolute top-1 right-1 w-1.5 h-1.5 bg-red-500 rounded-full"></span>
+    </button>
+
+    <!-- Perfil con menú -->
+    <div class="relative">
+      <div class="flex items-center gap-2 cursor-pointer" (click)="toggleMenu()">
+        <!-- Si hay imagen en la BD, mostrarla -->
+        <img *ngIf="usuario?.imagen; else inicial"
+             [src]="usuario?.imagen"
+             alt="avatar"
+             class="w-6 h-6 rounded-full object-cover">
+        <ng-template #inicial>
+          <div class="w-6 h-6 bg-orange-500 text-white rounded-full flex items-center justify-center text-[10px] font-bold">
+            {{ inicialUsuario }}
+          </div>
+        </ng-template>
+        <span class="text-[13px] font-medium">{{ usuario?.nombre || 'Usuario' }}</span>
+      </div>
+
+      <!-- Dropdown -->
+      <div *ngIf="showMenu" class="absolute right-0 mt-2 w-56 bg-white border rounded-md shadow-lg z-50">
+        <div class="px-3 py-2 border-b flex items-center gap-2">
+          <img *ngIf="usuario?.imagen; else inicialGrande"
+               [src]="usuario?.imagen"
+               alt="avatar"
+               class="w-8 h-8 rounded-full object-cover">
+          <ng-template #inicialGrande>
+            <div class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-xs font-bold">
+              {{ inicialUsuario }}
+            </div>
+          </ng-template>
+          <p class="text-[13px] font-medium">{{ usuario?.nombre }}</p>
+        </div>
+  <ul class="py-1 text-[13px]">
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
+      [routerLink]="['/perfil', usuario?.id]">
+    <i class="fa-solid fa-user text-gray-500 w-4"></i>
+    Configuración del perfil
+  </li>
+
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+    <i class="fa-solid fa-palette text-gray-500 w-4"></i>
+    Tema
+  </li>
+
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+    <i class="fa-solid fa-clock-rotate-left text-gray-500 w-4"></i>
+    Últimas actualizaciones
+  </li>
+
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+    <i class="fa-solid fa-road text-gray-500 w-4"></i>
+    Hoja de ruta del producto
+  </li>
+
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+    <i class="fa-solid fa-circle-question text-gray-500 w-4"></i>
+    Soporte
+  </li>
+
+  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer text-red-600"
+      (click)="logout()">
+    <i class="fa-solid fa-right-from-bracket w-4"></i>
+    Cerrar sesión
+  </li>
+</ul>
+
+
+      </div>
+    </div>
+  </div>
+</header>

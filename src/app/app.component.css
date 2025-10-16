@@ -1,0 +1,5 @@
+/* Asegura altura completa en el host del app */
+:host {
+  display: block;
+  height: 100%;
+}

@@ -1,0 +1,178 @@
+<section
+  class="max-w-3xl mx-auto p-6 bg-white border-2 border-blue-500 rounded-lg shadow-md text-[13px] leading-tight">
+  <h2 class="text-lg font-semibold text-gray-800 mb-4">
+    Nuevo Estudiante
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="space-y-6">
+
+    <!-- Tipo Documento y Documento -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="relative">
+        <select id="tipoDocumento" formControlName="tipoDocumento"
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0">
+          <option value="" disabled selected hidden></option>
+          <option value="CC">Cédula</option>
+          <option value="TI">Tarjeta de Identidad</option>
+          <option value="PASAPORTE">Pasaporte</option>
+        </select>
+        <label for="tipoDocumento"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Tipo de documento
+        </label>
+      </div>
+
+      <div class="relative">
+        <input type="text" id="documento" formControlName="documento" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="documento"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Documento
+        </label>
+      </div>
+    </div>
+
+    <!-- Nombre completo y Programa -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="relative">
+        <input type="text" id="nombre" formControlName="nombre" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="nombre"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Nombre completo
+        </label>
+      </div>
+
+      <div class="relative">
+        <input type="text" id="programa" formControlName="programaAcademico" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="programa"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Programa académico
+        </label>
+      </div>
+    </div>
+
+    <!-- Semestre y Celular -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="relative">
+        <input type="number" id="semestre" formControlName="semestre" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="semestre"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Semestre
+        </label>
+      </div>
+
+      <div class="relative">
+        <input type="text" id="celular" formControlName="celular" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="celular"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Celular
+        </label>
+      </div>
+    </div>
+
+    <!-- Correo y Sexo -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="relative">
+        <input type="email" id="correo" formControlName="correo" placeholder=" "
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0" />
+        <label for="correo"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Correo electrónico
+        </label>
+      </div>
+
+      <div class="relative">
+        <select id="sexo" formControlName="sexo"
+          class="peer block w-full rounded-lg border border-gray-400 bg-transparent px-2.5 pb-2.5 pt-4 text-sm text-gray-900
+                focus:border-blue-600 focus:outline-none focus:ring-0">
+          <option value="" disabled selected hidden></option>
+          <option value="MASCULINO">Masculino</option>
+          <option value="FEMENINO">Femenino</option>
+          <option value="OTRO">Otro</option>
+        </select>
+        <label for="sexo"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Sexo
+        </label>
+      </div>
+    </div>
+
+    <!-- Imagen y Currículo -->
+    <div class="grid grid-cols-2 gap-6">
+      <div class="relative">
+        <input type="file" id="imagen" accept="image/*" (change)="onImagenSelected($event)"
+          class="peer block w-full rounded-lg border border-gray-400 bg-white px-2.5 pb-2.5 pt-4 text-sm text-gray-900 cursor-pointer
+                focus:border-blue-600 focus:outline-none focus:ring-0 file:hidden" />
+        <label for="imagen"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Imagen
+        </label>
+      </div>
+
+      <div class="relative">
+        <input type="file" id="curriculo" accept=".pdf,.doc,.docx" (change)="onCurriculoSelected($event)"
+          class="peer block w-full rounded-lg border border-gray-400 bg-white px-2.5 pb-2.5 pt-4 text-sm text-gray-900 cursor-pointer
+                focus:border-blue-600 focus:outline-none focus:ring-0 file:hidden" />
+        <label for="curriculo"
+          class="absolute left-2 top-2 z-10 origin-[0] -translate-y-4 scale-75 transform bg-white px-2 text-sm text-gray-500
+                duration-300 peer-placeholder-shown:top-1/2 peer-placeholder-shown:-translate-y-1/2
+                peer-placeholder-shown:scale-100 peer-focus:top-2 peer-focus:-translate-y-4
+                peer-focus:scale-75 peer-focus:text-blue-600">
+          Currículo (PDF/DOC/DOCX)
+        </label>
+      </div>
+    </div>
+
+    <!-- Botón centrado -->
+    <div class="pt-6 flex justify-center">
+      <button type="submit" [disabled]="cargando"
+        class="px-8 py-2 bg-blue-600 text-white rounded-md text-sm font-semibold shadow-md
+              transform transition duration-150 ease-in-out
+              hover:scale-105 hover:bg-blue-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-blue-300">
+        {{ cargando ? 'Guardando...' : 'Crear' }}
+      </button>
+    </div>
+  </form>
+</section>
+
+
+
+

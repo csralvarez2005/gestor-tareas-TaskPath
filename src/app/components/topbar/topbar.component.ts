@@ -1,0 +1,51 @@
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
+import { Router, RouterModule } from '@angular/router';
+import { AuthResponse } from '../../models/auth-response.model';
+import { AuthService } from '../../services/auth.service';
+
+@Component({
+  selector: 'app-topbar',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './topbar.component.html',
+  styleUrls: ['./topbar.component.css']
+})
+export class TopbarComponent implements OnInit {
+  showMenu = false;
+  usuario?: AuthResponse;
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    private eRef: ElementRef
+  ) {}
+
+  ngOnInit(): void {
+    this.usuario = this.authService.getUsuarioActual();
+  }
+
+  toggleMenu() {
+    this.showMenu = !this.showMenu;
+  }
+
+  closeMenu() {
+    this.showMenu = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+  clickFuera(event: Event) {
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.showMenu = false;
+    }
+  }
+
+  get inicialUsuario(): string {
+    return this.usuario?.nombre?.charAt(0).toUpperCase() ?? 'U';
+  }
+
+  logout() {
+    this.authService.logout();
+    this.router.navigate(['/login']);
+  }
+}
