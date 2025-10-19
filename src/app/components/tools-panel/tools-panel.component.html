@@ -13,7 +13,7 @@
       <span>Tareas</span>
     </button>
 
-    <!-- Nuevo botón: Listado de estudiantes -->
+    <!-- Botón: Listado de estudiantes -->
     <button routerLink="/estudiantes"
       class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-[12px] text-gray-600 hover:bg-gray-100"
       [ngClass]="{'bg-white border border-blue-200 text-blue-600 shadow-sm': isActive('/estudiantes')}">
@@ -21,6 +21,16 @@
         <path stroke-linecap="round" stroke-linejoin="round" d="M3 6h18M3 12h18M3 18h18" />
       </svg>
       <span>Listado estudiantes</span>
+    </button>
+
+    <!-- Botón: Listar proyectos -->
+    <button routerLink="/proyectos"
+      class="w-full flex items-center gap-2 px-2 py-1.5 rounded-md text-[12px] text-gray-600 hover:bg-gray-100"
+      [ngClass]="{'bg-white border border-blue-200 text-blue-600 shadow-sm': isActive('/proyectos')}">
+      <svg class="w-3.5 h-3.5 text-gray-500" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18M3 12h18M3 17h18" />
+      </svg>
+      <span>Listar proyectos</span>
     </button>
 
     <!-- Calendario -->

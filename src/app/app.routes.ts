@@ -7,6 +7,8 @@ import { EstudianteFormComponent } from './components/estudiante-form/estudiante
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
 import { AuthGuard } from './guards/auth.guard';
+import { CrearProyectoComponent } from './components/crear-proyecto/crear-proyecto.component';
+import { ListarProyectoComponent } from './components/listar-proyecto/listar-proyecto.component'; // 👈 nuevo import
 
 export const routes: Routes = [
   {
@@ -31,7 +33,9 @@ export const routes: Routes = [
     children: [
       { path: 'tasks', component: TasksComponent },
       { path: 'estudiantes', component: EstudianteListComponent },
-      { path: 'estudiantes/nuevo', component: EstudianteFormComponent },
+      { path: 'estudiantes/nuevo', component: EstudianteFormComponent }, // 👈 corregido
+      { path: 'crear-proyecto', component: CrearProyectoComponent }, 
+      { path: 'proyectos', component: ListarProyectoComponent }, // 👈 nuevo endpoint
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }
     ]
   },
