@@ -3,53 +3,99 @@ import { CommonModule } from '@angular/common';
 import { EstudianteService } from '../../services/estudiante.service';
 import { Estudiante } from '../../models/estudiante.model';
 import { FileExtensionPipe } from '../../shared/pipes/file-extension.pipe';
+// ✅ Importar Pipe
 
 @Component({
   selector: 'app-estudiante-list',
   standalone: true,
-  imports: [CommonModule,FileExtensionPipe],
+  imports: [CommonModule, FileExtensionPipe], // ✅ Registrar Pipe aquí
   templateUrl: './estudiante-list.component.html',
   styleUrls: ['./estudiante-list.component.css']
 })
 export class EstudianteListComponent implements OnInit {
 
   estudiantes: Estudiante[] = [];
-  cargando = true;
-  vista: 'tabla' | 'cards' = 'tabla'; // 👈 control de vista
+  estudiantesPorPrograma: { [programa: string]: Estudiante[] } = {};
+  cargando = false;
+
+  // ✅ Vista actual (tabla o cards)
+  vista: 'tabla' | 'cards' = 'tabla';
+
+  // 🔹 PAGINACIÓN
+  page = 0;
+  size = 5;
+  totalPages = 0;
 
   constructor(private estudianteService: EstudianteService) {}
 
   ngOnInit(): void {
-    this.listarEstudiantes();
+    this.cargarEstudiantes();
   }
 
-  listarEstudiantes(): void {
-    this.estudianteService.listar().subscribe({
-      next: (data) => {
-        this.estudiantes = data;
+  cargarEstudiantes(): void {
+    this.cargando = true;
+
+    this.estudianteService.listar(this.page, this.size).subscribe({
+      next: (response) => {
+
+        this.estudiantes = response.content;
+        this.totalPages = response.totalPages;
+
+        this.agruparPorPrograma();
         this.cargando = false;
       },
-      error: (err) => {
-        console.error('Error al listar estudiantes', err);
-        this.cargando = false;
-      }
+      error: () => this.cargando = false
     });
   }
 
-  // 👇 Agrupar estudiantes por programa
-  get estudiantesPorPrograma() {
-    const grupos: { [programa: string]: Estudiante[] } = {};
+  private agruparPorPrograma(): void {
+    this.estudiantesPorPrograma = {};
+
     this.estudiantes.forEach(est => {
-      if (!grupos[est.programaAcademico]) {
-        grupos[est.programaAcademico] = [];
+      const programa = est.programa?.nombre || 'Sin programa';
+      if (!this.estudiantesPorPrograma[programa]) {
+        this.estudiantesPorPrograma[programa] = [];
       }
-      grupos[est.programaAcademico].push(est);
+      this.estudiantesPorPrograma[programa].push(est);
     });
-    return grupos;
   }
 
-  cambiarVista(v: 'tabla' | 'cards') {
-    this.vista = v;
+  // ✅ Cambiar Vista
+  cambiarVista(tipo: 'tabla' | 'cards') {
+    this.vista = tipo;
+  }
+
+  // ✅ Paginación
+  siguientePagina(): void {
+    if (this.page < this.totalPages - 1) {
+      this.page++;
+      this.cargarEstudiantes();
+    }
+  }
+
+  anteriorPagina(): void {
+    if (this.page > 0) {
+      this.page--;
+      this.cargarEstudiantes();
+    }
+  }
+
+  goToPage(i: number): void {
+    this.page = i;
+    this.cargarEstudiantes();
+  }
+
+  irPrimeraPagina(): void {
+    this.page = 0;
+    this.cargarEstudiantes();
+  }
+
+  irUltimaPagina(): void {
+    this.page = this.totalPages - 1;
+    this.cargarEstudiantes();
   }
 }
+
+
+
 

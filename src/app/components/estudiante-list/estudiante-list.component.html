@@ -62,8 +62,9 @@
         <!-- Documento (sin CC) -->
         <td class="px-4 py-2 text-center">{{ est.documento }}</td>
 
-        <!-- Programa -->
-        <td class="px-4 py-2 text-center">{{ est.programaAcademico }}</td>
+       <td class="px-4 py-2 text-center">
+  {{ est.programa?.nombre || 'Sin programa' }}
+</td>
 
         <!-- Semestre -->
         <td class="px-4 py-2 text-center">{{ est.semestre }}</td>
@@ -162,6 +163,48 @@
     No hay estudiantes registrados.
   </div>
 </section>
+<!-- PAGINACIÓN -->
+<div *ngIf="totalPages > 1" class="flex items-center justify-center mt-4 gap-2">
+
+  <!-- Primera Página -->
+  <button (click)="irPrimeraPagina()"
+          [disabled]="page === 0"
+          class="px-2 py-1 text-xs border rounded disabled:opacity-40 hover:bg-gray-100">
+    « Primero
+  </button>
+
+  <!-- Página Anterior -->
+  <button (click)="anteriorPagina()"
+          [disabled]="page === 0"
+          class="px-2 py-1 text-xs border rounded disabled:opacity-40 hover:bg-gray-100">
+    ‹ Anterior
+  </button>
+
+  <!-- Números de página -->
+  <ng-container *ngFor="let p of [].constructor(totalPages); let i = index">
+    <button (click)="goToPage(i)"
+            [class.bg-blue-600]="page === i"
+            [class.text-white]="page === i"
+            class="px-2 py-1 text-xs border rounded hover:bg-gray-100">
+      {{ i + 1 }}
+    </button>
+  </ng-container>
+
+  <!-- Página Siguiente -->
+  <button (click)="siguientePagina()"
+          [disabled]="page >= totalPages - 1"
+          class="px-2 py-1 text-xs border rounded disabled:opacity-40 hover:bg-gray-100">
+    Siguiente ›
+  </button>
+
+  <!-- Última Página -->
+  <button (click)="irUltimaPagina()"
+          [disabled]="page >= totalPages - 1"
+          class="px-2 py-1 text-xs border rounded disabled:opacity-40 hover:bg-gray-100">
+    Último »
+  </button>
+
+</div>
 
 
 

@@ -33,9 +33,9 @@ export const routes: Routes = [
     children: [
       { path: 'tasks', component: TasksComponent },
       { path: 'estudiantes', component: EstudianteListComponent },
-      { path: 'estudiantes/nuevo', component: EstudianteFormComponent }, // 👈 corregido
+      { path: 'estudiantes/nuevo', component: EstudianteFormComponent }, 
       { path: 'crear-proyecto', component: CrearProyectoComponent }, 
-      { path: 'proyectos', component: ListarProyectoComponent }, // 👈 nuevo endpoint
+      { path: 'proyectos', component: ListarProyectoComponent }, 
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }
     ]
   },

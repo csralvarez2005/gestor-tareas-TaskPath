@@ -1,17 +1,18 @@
 import { Cargo } from './cargo.model';
+import { Programa } from './programa.model';
+
 export interface Estudiante {
   id?: number;
   nombre: string;
-  programaAcademico: string;
+  documento: string;
+  tipoDocumento: 'CC' | 'TI' | 'PASAPORTE' | 'CE';
+  sexo: 'MASCULINO' | 'FEMENINO' | 'OTRO';
   semestre: number;
   celular: string;
   correo: string;
-  documento: string;
   password?: string;
-  imagen?: string;
-  idUsuario?: number;
-  cargo: Cargo;  
-  tipoDocumento: 'CC' | 'TI' | 'PASAPORTE' | 'CE';
-  sexo: 'MASCULINO' | 'FEMENINO' | 'OTRO';
-   curriculo?: string;
+  imagen?: string | null;
+  curriculo?: string | null;
+  cargo?: Cargo;
+  programa?: Programa | null;
 }
