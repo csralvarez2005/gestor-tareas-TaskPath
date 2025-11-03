@@ -1,0 +1,71 @@
+/* src/app/shared/components/notification/notification.component.css */
+
+/* Tarjeta base */
+.notification {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 300px;
+  max-width: 420px;
+  border-radius: 10px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: transform .25s ease, opacity .25s ease;
+}
+
+/* Estados de visibilidad */
+.notification.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.notification.fade-out {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* Tipos */
+.notification.success {
+  background-color: #1f9254; /* verde elegante */
+}
+.notification.error {
+  background-color: #c0392b; /* rojo */
+}
+.notification.info {
+  background-color: #3498db; /* azul */
+}
+
+/* Contenido */
+.content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icon {
+  font-size: 20px;
+}
+.message {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Barra inferior */
+.progress-bar {
+  width: 100%;
+  height: 5px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-top: 10px;
+}
+.progress-fill {
+  height: 100%;
+  background-color: rgba(255,255,255,0.85);
+  transition: width 0.1s linear;
+}
+
+
+

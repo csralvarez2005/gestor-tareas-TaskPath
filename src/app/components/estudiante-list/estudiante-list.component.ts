@@ -3,12 +3,12 @@ import { CommonModule } from '@angular/common';
 import { EstudianteService } from '../../services/estudiante.service';
 import { Estudiante } from '../../models/estudiante.model';
 import { FileExtensionPipe } from '../../shared/pipes/file-extension.pipe';
-// ✅ Importar Pipe
+
 
 @Component({
   selector: 'app-estudiante-list',
   standalone: true,
-  imports: [CommonModule, FileExtensionPipe], // ✅ Registrar Pipe aquí
+  imports: [CommonModule, FileExtensionPipe], 
   templateUrl: './estudiante-list.component.html',
   styleUrls: ['./estudiante-list.component.css']
 })
@@ -16,16 +16,11 @@ export class EstudianteListComponent implements OnInit {
 
   estudiantes: Estudiante[] = [];
   estudiantesPorPrograma: { [programa: string]: Estudiante[] } = {};
-  cargando = false;
-
-  // ✅ Vista actual (tabla o cards)
-  vista: 'tabla' | 'cards' = 'tabla';
-
-  // 🔹 PAGINACIÓN
+  cargando = false;  
+  vista: 'tabla' | 'cards' = 'tabla';  
   page = 0;
   size = 5;
   totalPages = 0;
-
   constructor(private estudianteService: EstudianteService) {}
 
   ngOnInit(): void {

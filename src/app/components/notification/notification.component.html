@@ -1,0 +1,17 @@
+<!-- src/app/shared/components/notification/notification.component.html -->
+<div class="notification" [ngClass]="type" role="alert" aria-live="polite">
+  <div class="content">
+    <span class="icon">
+      <ng-container [ngSwitch]="type">
+        <span *ngSwitchCase="'success'">✔️</span>
+        <span *ngSwitchCase="'error'">❌</span>
+        <span *ngSwitchDefault>ℹ️</span>
+      </ng-container>
+    </span>
+    <div class="message">{{ message }}</div>
+  </div>
+
+  <div class="progress-bar">
+    <div class="progress-fill" [style.width.%]="progress"></div>
+  </div>
+</div>

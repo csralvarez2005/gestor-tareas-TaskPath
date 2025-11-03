@@ -1,105 +1,101 @@
 <div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
-  <h2 class="text-xl font-bold mb-4 text-center text-gray-700">Registro de Estudiante</h2>
+  <h2 class="text-xl font-bold mb-6 text-center text-gray-700">Registro de Estudiante</h2>
 
-  <form [formGroup]="form" (ngSubmit)="guardar()">
+  <form [formGroup]="form" (ngSubmit)="guardar()" class="grid grid-cols-1 md:grid-cols-2 gap-4" autocomplete="off">
 
-    <!-- Nombre -->
-    <div class="mb-4">
-      <label class="block mb-1 text-sm font-medium text-gray-600">Nombre completo</label>
-      <input type="text" formControlName="nombre"
+    <!-- Tipo Documento -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Tipo Documento</label>
+      <select formControlName="tipoDocumento" autocomplete="off"
+        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
+        <option value="" disabled>Seleccione</option>
+        <option value="CC">CC</option>
+        <option value="TI">TI</option>
+      </select>
+    </div>
+
+    <!-- Documento -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Documento</label>
+      <input type="text" formControlName="documento" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
     </div>
 
-    <!-- Documento y Tipo -->
-    <div class="grid grid-cols-2 gap-4 mb-4">
-      <div>
-        <label class="block mb-1 text-sm font-medium text-gray-600">Documento</label>
-        <input type="text" formControlName="documento"
-          class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-      </div>
-
-      <div>
-        <label class="block mb-1 text-sm font-medium text-gray-600">Tipo Documento</label>
-        <select formControlName="tipoDocumento"
-          class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
-          <option value="" disabled>Seleccione</option>
-          <option value="CC">CC</option>
-          <option value="TI">TI</option>
-        </select>
-      </div>
+    <!-- Nombre completo -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Nombre completo</label>
+      <input type="text" formControlName="nombre" autocomplete="off"
+        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
     </div>
 
-    <!-- Sexo y Semestre -->
-    <div class="grid grid-cols-2 gap-4 mb-4">
-      <div>
-        <label class="block mb-1 text-sm font-medium text-gray-600">Sexo</label>
-        <select formControlName="sexo"
-          class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
-          <option value="" disabled>Seleccione</option>
-          <option value="MASCULINO">MASCULINO</option>
-          <option value="FEMENINO">FEMENINO</option>
-        </select>
-      </div>
-
-      <div>
-        <label class="block mb-1 text-sm font-medium text-gray-600">Semestre</label>
-        <input type="number" formControlName="semestre"
-          class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-      </div>
-    </div>
-
-    <!-- Programa ✅ CORREGIDO -->
-    <div class="mb-4">
-      <label class="block mb-1 text-sm font-medium text-gray-600">Programa Académico</label>
-      <select formControlName="programaId" (change)="onProgramaChange($event)"
+    <!-- Sexo -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Sexo</label>
+      <select formControlName="sexo" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
+        <option value="" disabled>Seleccione</option>
+        <option value="MASCULINO">MASCULINO</option>
+        <option value="FEMENINO">FEMENINO</option>
+      </select>
+    </div>
 
+    <!-- Semestre -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Semestre</label>
+      <input type="number" formControlName="semestre" autocomplete="off"
+        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
+    </div>
+
+    <!-- Programa -->
+    <div>
+      <label class="block mb-1 text-sm font-medium text-gray-600">Programa Académico</label>
+      <select formControlName="programaId" (change)="onProgramaChange($event)" autocomplete="off"
+        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
         <option value="" disabled selected>Seleccione un programa</option>
-
-        <option *ngFor="let p of programas" [value]="p.id">
-          {{ p.nombre }}
-        </option>
-
+        <option *ngFor="let p of programas" [value]="p.id">{{ p.nombre }}</option>
       </select>
     </div>
 
     <!-- Celular -->
-    <div class="mb-4">
+    <div>
       <label class="block mb-1 text-sm font-medium text-gray-600">Celular</label>
-      <input type="text" formControlName="celular"
+      <input type="text" formControlName="celular" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
     </div>
 
     <!-- Correo -->
-    <div class="mb-4">
+    <div>
       <label class="block mb-1 text-sm font-medium text-gray-600">Correo</label>
-      <input type="email" formControlName="correo"
+      <input type="email" formControlName="correo" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
     </div>
 
     <!-- Imagen -->
-    <div class="mb-4">
+    <div>
       <label class="block mb-1 text-sm font-medium text-gray-600">Foto (opcional)</label>
-      <input type="file" (change)="onImagenSelected($event)" accept="image/*"
+      <input type="file" (change)="onImagenSelected($event)" accept="image/*" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg" />
     </div>
 
-    <!-- Curriculo -->
-    <div class="mb-4">
+    <!-- Currículo -->
+    <div>
       <label class="block mb-1 text-sm font-medium text-gray-600">Currículo (PDF opcional)</label>
-      <input type="file" (change)="onCurriculoSelected($event)" accept="application/pdf"
+      <input type="file" (change)="onCurriculoSelected($event)" accept="application/pdf" autocomplete="off"
         class="w-full border px-3 py-2 rounded-lg" />
     </div>
 
-    <!-- Botón -->
-    <button type="submit"
-      [disabled]="cargando"
-      class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
-      {{ cargando ? 'Guardando...' : 'Guardar Estudiante' }}
-    </button>
+    <!-- Botón (ocupa 2 columnas en pantallas grandes) -->
+    <div class="md:col-span-2">
+      <button type="submit"
+        [disabled]="cargando"
+        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
+        {{ cargando ? 'Guardando...' : 'Guardar Estudiante' }}
+      </button>
+    </div>
 
   </form>
 </div>
+
 
 
 

@@ -3,3 +3,22 @@
   display: block;
   height: 100%;
 }
+/* src/styles.css (global) */
+
+/* Contenedor global de notificaciones */
+#notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  pointer-events: none; /* no bloquea la UI */
+}
+
+/* Permitir interacción en cada tarjeta */
+#notification-container .notification {
+  pointer-events: auto;
+}

@@ -1,5 +1,10 @@
+<!-- El spinner se muestra en la parte superior de la pantalla. -->
+<!-- `*ngIf="loadingService.isLoading$ | async"` lo muestra solo cuando el servicio de carga está activo. -->
+<app-spinner *ngIf="isLoading$ | async"></app-spinner>
+
+<!-- Contenedor principal del perfil -->
 <div class="max-w-3xl mx-auto mt-6 bg-white shadow rounded-md border border-blue-500">
-  <!-- Tabs (solo en edición) -->
+  <!-- Sección de pestañas (solo visible en modo edición) -->
   <div class="border-b flex" *ngIf="idUsuario">
     <button class="px-4 py-2 text-sm font-medium border-b-2 border-blue-500 text-blue-600">
       Mi perfil
@@ -15,17 +20,19 @@
     </button>
   </div>
 
-  <!-- Contenido -->
+  <!-- Contenido principal del formulario -->
   <div class="p-6">
-    <!-- Título dinámico -->
+    <!-- Título dinámico que cambia según el modo -->
     <h2 class="text-lg font-semibold mb-6">
       {{ idUsuario ? 'Configuración del perfil' : 'Nuevo perfil' }}
     </h2>
 
+    <!-- El formulario principal. `(ngSubmit)` llama a nuestro método `guardarCambios()`. -->
     <form *ngIf="usuario" (ngSubmit)="guardarCambios()" class="space-y-6" autocomplete="off">
-      <!-- Avatar -->
+      <!-- Sección del avatar -->
       <div [ngClass]="idUsuario ? 'flex items-center gap-4' : 'flex flex-col items-center gap-4'">
         <label class="cursor-pointer relative">
+          <!-- `ng-container` con `*ngIf` para mostrar la imagen o la inicial. -->
           <ng-container *ngIf="usuario?.imagen; else inicial">
             <img [src]="usuario.imagen"
                  alt="avatar"
@@ -36,14 +43,16 @@
               {{ inicialUsuario }}
             </div>
           </ng-template>
+          <!-- Input de archivo oculto que se activa al hacer clic en la etiqueta -->
           <input type="file" accept="image/*" class="hidden" (change)="onFileSelected($event)" />
         </label>
 
-        <!-- Nombre y correo (solo en edición) -->
+        <!-- Nombre y correo (solo visibles en modo edición) -->
         <div *ngIf="idUsuario">
           <p class="text-base font-medium text-gray-800">{{ usuario.nombre }}</p>
           <div class="flex items-center gap-2">
             <p class="text-sm text-gray-600">{{ usuario.correo }}</p>
+            <!-- Botón para activar la edición del correo -->
             <button type="button"
                     (click)="habilitarEdicionCorreo()"
                     class="text-blue-600 text-xs hover:underline">
@@ -53,7 +62,7 @@
         </div>
       </div>
 
-      <!-- Campo editable de correo (solo si se activa y en edición) -->
+      <!-- Campo editable de correo (solo visible si se activa y en modo edición) -->
       <div *ngIf="editarCorreo && idUsuario">
         <label class="block text-sm font-medium mb-1">Nuevo correo electrónico</label>
         <input [(ngModel)]="usuario.correo" name="correo" type="email" autocomplete="off"
@@ -61,7 +70,7 @@
                class="border rounded-md w-full px-3 py-2 text-sm focus:ring-1 focus:ring-blue-400 focus:border-blue-400" />
       </div>
 
-      <!-- Nombre y Teléfono (arriba, misma fila) -->
+      <!-- Fila para Nombre y Teléfono -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-sm font-medium mb-1">Nombre</label>
@@ -77,7 +86,7 @@
         </div>
       </div>
 
-      <!-- Correo y Password (debajo, misma fila, solo en creación) -->
+      <!-- Fila para Correo y Contraseña (solo visibles en modo creación) -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4" *ngIf="!idUsuario">
         <div>
           <label class="block text-sm font-medium mb-1">Correo electrónico</label>
@@ -93,27 +102,31 @@
         </div>
       </div>
 
-      <!-- 🔹 Nuevo campo: selección de cargos (solo en creación) -->
-   <div *ngIf="!idUsuario" class="w-1/2">
-  <label class="block text-sm font-medium mb-1">Selecciona cargo</label>
-  <select [(ngModel)]="cargoSeleccionado" name="cargo"
-          class="border rounded-md w-full px-3 py-2 text-sm focus:ring-1 focus:ring-blue-400 focus:border-blue-400">
-    <option value="" disabled selected>-- Seleccionar cargo --</option>
-    <option *ngFor="let cargo of cargosDisponibles" [ngValue]="cargo">
-      {{ cargo.nombreCargo }}
-    </option>
-  </select>
-</div>
-      <!-- Botón Guardar / Crear -->
+      <!-- Campo de selección de cargos (solo visible en modo creación) -->
+      <div class="w-full md:w-1/2">
+        <label class="block text-sm font-medium mb-1">Selecciona cargo</label>
+        <!-- `[(ngModel)]` enlaza la selección con la propiedad `cargoSeleccionado`. -->
+        <select [(ngModel)]="cargoSeleccionado" name="cargo"
+                class="border rounded-md w-full px-3 py-2 text-sm focus:ring-1 focus:ring-blue-400 focus:border-blue-400">
+          <option value="" disabled selected>-- Seleccionar cargo --</option>
+          <!-- `*ngFor` itera sobre la lista de cargos y crea una opción para cada una. -->
+          <option *ngFor="let cargo of cargosDisponibles" [ngValue]="cargo">
+            {{ cargo.nombreCargo }}
+          </option>
+        </select>
+      </div>
+
+      <!-- Botón de envío del formulario -->
       <div class="flex justify-end items-center mt-6 gap-3">
         <button type="submit"
                 class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-md text-sm">
+          <!-- El texto del botón cambia dinámicamente según el modo -->
           {{ idUsuario ? 'Guardar' : 'Crear usuario' }}
         </button>
       </div>
     </form>
 
-    <!-- Sección eliminar cuenta (solo en edición) -->
+    <!-- Sección para eliminar cuenta (solo visible en modo edición) -->
     <div class="mt-10 border-t pt-6" *ngIf="idUsuario">
       <h3 class="text-red-600 font-semibold mb-2">Eliminar cuenta</h3>
       <p class="text-sm text-gray-600 mb-3">
@@ -121,6 +134,7 @@
         incluidas tareas, eventos, proyectos, notas, etc. No podrás recuperarla más adelante,
         así que piénsalo bien antes de hacerlo.
       </p>
+      <!-- Botón que llama al método `eliminarCuenta()`. -->
       <button type="button"
               (click)="eliminarCuenta()"
               class="text-red-600 hover:underline text-sm font-medium">
@@ -129,4 +143,3 @@
     </div>
   </div>
 </div>
-

@@ -2,20 +2,29 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { finalize } from 'rxjs/operators';
 import { UsuarioService } from '../../services/usuario.service';
 import { Usuario } from '../../models/usuario.model';
 import { Cargo } from '../../models/cargo.model';
 import { CargoService } from '../../services/cargo.service';
 import { AuthService } from '../../services/auth.service';
+import { NotificationService } from '../../services/notification.service';
+import { LoadingService } from '../../services/loading.service';
+import { SpinnerComponent } from '../spinner/spinner.component';
 
 @Component({
   selector: 'app-perfil',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [
+    CommonModule,
+    FormsModule,
+    SpinnerComponent
+  ],
   templateUrl: './perfil.component.html',
   styleUrls: ['./perfil.component.css']
 })
 export class PerfilComponent implements OnInit {
+  
   usuario: Usuario = {
     id: 0,
     nombre: '',
@@ -23,7 +32,7 @@ export class PerfilComponent implements OnInit {
     password: '',
     celular: '',
     imagen: '',
-    cargo: null   // 👈 ahora en singular
+    cargo: null
   };
 
   idUsuario?: number;
@@ -31,27 +40,34 @@ export class PerfilComponent implements OnInit {
   selectedFile?: File;
   cargoSeleccionado?: Cargo;
   cargosDisponibles: Cargo[] = [];
+  
 
   constructor(
     private usuarioService: UsuarioService,
     private cargoService: CargoService,
     private authService: AuthService,
-    private router: Router
+    private router: Router,
+    private notificationService: NotificationService,
+    private loadingService: LoadingService // 👈 sigue siendo privado
   ) {}
 
-  ngOnInit(): void {
+  // ✅ Getter público para exponer solo lo necesario al template
+  get isLoading$() {
+    return this.loadingService.isLoading$;
+  }
+
+  ngOnInit(): void {    
     const usuarioActual = this.authService.getUsuarioActual();
 
     if (usuarioActual) {
-      // 👉 Modo edición
       this.idUsuario = usuarioActual.id;
-
       this.usuarioService.obtenerUsuarioPorId(this.idUsuario).subscribe({
         next: (data) => (this.usuario = data),
-        error: (err) => console.error('Error cargando usuario', err)
+        error: () => {
+          this.notificationService.show('Error al cargar los datos del usuario.', 'error', 10000);
+        }
       });
     } else {
-      // 👉 Modo creación (no redirigir al login)
       this.idUsuario = undefined;
       this.usuario = {
         id: 0,
@@ -64,81 +80,112 @@ export class PerfilComponent implements OnInit {
       };
     }
 
-    // Cargar lista de cargos
     this.cargoService.getAll().subscribe({
       next: (data) => (this.cargosDisponibles = data),
-      error: (err) => console.error('Error cargando cargos', err)
+      error: () => {
+        this.notificationService.show('Error al cargar la lista de cargos disponibles.', 'error', 10000);
+      }
     });
   }
 
-  // 🔹 Guardar cambios (edición o creación)
-  guardarCambios() {
-    if (!this.usuario) return;
+ guardarCambios() {
+  if (!this.usuario) return;
 
-    // Asignar el cargo seleccionado (o null si no hay)
-    this.usuario.cargo = this.cargoSeleccionado ?? null;
+  this.usuario.cargo = this.cargoSeleccionado ?? null;
 
-    if (this.idUsuario) {
-      // 👉 Modo edición
-      this.usuarioService.actualizarUsuario(this.idUsuario, this.usuario).subscribe({
-        next: (data) => {
-          this.usuario = data;
-          this.editarCorreo = false;
-          alert('Perfil actualizado correctamente ✅');
-        },
-        error: (err) => console.error('Error actualizando usuario', err)
-      });
-    } else {
-      // 👉 Modo creación
-      const request$ = this.selectedFile
-        ? this.usuarioService.crearUsuarioConImagen(this.usuario, this.selectedFile)
-        : this.usuarioService.crearUsuario(this.usuario);
+  if (this.idUsuario) {
+    // 🔹 MODO EDICIÓN
+    this.usuarioService.actualizarUsuario(this.idUsuario, this.usuario).subscribe({
+      next: (data) => {
+        this.usuario = data;
+        this.editarCorreo = false;
+        this.notificationService.show('Perfil actualizado correctamente.', 'success', 5000);
+      },
+      error: () => {
+        this.notificationService.show('Error al actualizar el perfil. Inténtalo de nuevo.', 'error', 5000);
+      }
+    });
 
-      request$.subscribe({
+  } else {
+    // 🔹 MODO CREACIÓN
+    this.loadingService.show();
+
+    const request$ = this.selectedFile
+      ? this.usuarioService.crearUsuarioConImagen(this.usuario, this.selectedFile)
+      : this.usuarioService.crearUsuario(this.usuario);
+
+    const SPINNER_DURATION = 3000; // ⏳ spinner visible mínimo 3s
+    const NOTIFICATION_DURATION = 5000; // ⏰ notificación dura 5s
+
+    request$
+      .pipe(finalize(() => {
+        // Oculta el spinner después del tiempo mínimo
+        setTimeout(() => this.loadingService.hide(), SPINNER_DURATION);
+      }))
+      .subscribe({
         next: () => {
-          alert('Usuario creado correctamente ✅');
-          this.router.navigate(['/login']);
-        },
-        error: (err) => console.error('Error creando usuario', err)
-      });
-    }
-  }
+          // Muestra notificación y redirige
+          setTimeout(() => {
+            this.notificationService.show(
+              'Usuario creado correctamente.',
+              'success',
+              NOTIFICATION_DURATION
+            );
 
-  // 🔹 Eliminar cuenta
+            // Redirige al login cuando termina la notificación
+            setTimeout(() => {
+              this.router.navigate(['/login']);
+            }, NOTIFICATION_DURATION);
+
+          }, SPINNER_DURATION);
+        },
+        error: () => {
+          setTimeout(() => {
+            this.notificationService.show(
+              'Error al crear el usuario. Revisa los datos e inténtalo de nuevo.',
+              'error',
+              5000
+            );
+          }, SPINNER_DURATION);
+        }
+      });
+  }
+}
+
   eliminarCuenta() {
     if (this.idUsuario && confirm('¿Seguro que deseas eliminar tu cuenta? Esta acción es irreversible.')) {
       this.usuarioService.eliminarUsuario(this.idUsuario).subscribe({
         next: () => {
-          alert('Cuenta eliminada ❌');
-          this.authService.logout(); // 🔹 limpiar sesión
-          this.router.navigate(['/login']);
+          this.notificationService.show('Cuenta eliminada correctamente. Serás redirigido al login.', 'info', 10000);
+          this.authService.logout();
+          setTimeout(() => {
+            this.router.navigate(['/login']);
+          }, 2000);
         },
-        error: (err) => console.error('Error eliminando usuario', err)
+        error: () => {
+          this.notificationService.show('Error al eliminar la cuenta. Contacta con soporte.', 'error', 10000);
+        }
       });
     }
   }
 
-  // 🔹 Inicial del avatar
   get inicialUsuario(): string {
     return this.usuario?.nombre ? this.usuario.nombre.charAt(0).toUpperCase() : 'U';
   }
 
-  // 🔹 Selección de archivo (preview + guardar en selectedFile)
   onFileSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     if (input.files && input.files[0]) {
       this.selectedFile = input.files[0];
       const reader = new FileReader();
       reader.onload = () => {
-        this.usuario.imagen = reader.result as string; // preview
+        this.usuario.imagen = reader.result as string;
       };
       reader.readAsDataURL(this.selectedFile);
     }
   }
 
-  // 🔹 Habilitar edición de correo
   habilitarEdicionCorreo() {
     this.editarCorreo = true;
   }
 }
-

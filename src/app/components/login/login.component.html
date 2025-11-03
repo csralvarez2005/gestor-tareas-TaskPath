@@ -1,75 +1,78 @@
-<div class="min-h-screen flex items-center justify-center bg-[#0d1b2a]">
-  <div class="w-full max-w-md bg-white rounded-lg shadow-lg p-8 border border-blue-500">
-    <!-- Logo -->
-    <div class="text-center mb-6">
-      <h1 class="text-3xl font-bold text-blue-600">TaskPath</h1>
-    </div>
+<div class="min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-blue-900 via-blue-700 to-blue-500 px-4 py-12">
+  <div class="flex w-full max-w-3xl bg-white rounded-2xl shadow-2xl border border-blue-400 overflow-hidden">
+    
+    <!-- Card Izquierda (Imagen como fondo) -->
+<div class="hidden md:flex w-1/2 bg-contain bg-no-repeat bg-center rounded-l-2xl" 
+     style="background-image: url('assets/images/banner.png');">
+  <div class="w-full h-full bg-black/30 flex items-center justify-center"></div>
+</div>
 
-    <!-- Título -->
-    <h2 class="text-xl font-semibold text-gray-800 mb-6 text-center">Iniciar sesión</h2>
+    <!-- Card Derecha (Formulario) -->
+    <div class="w-full md:w-1/2 p-8 flex flex-col justify-center rounded-r-2xl bg-white">
+      
+     <!-- Avatar -->
+<div class="text-center mb-6">
+  <img src="assets/images/eslogan.png" 
+       alt="Avatar de usuario" 
+       class="w-24 h-24 mx-auto rounded-full shadow-lg">
+</div>
 
-    <!-- Botón Google -->
-    <button class="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-md py-2 mb-4 hover:bg-gray-50 transition">
-      <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-5 h-5" />
-      <span class="text-sm text-gray-700">Iniciar sesión con Google</span>
-    </button>
+      <!-- Botón Google -->
+      <button class="w-full flex items-center justify-center gap-3 border border-gray-300 rounded-lg py-2 mb-6 hover:bg-gray-50 transition duration-300 shadow-sm hover:shadow-md">
+        <img src="https://www.svgrepo.com/show/355037/google.svg" alt="Google" class="w-5 h-5" />
+        <span class="text-sm font-medium text-gray-700">Iniciar sesión con Google</span>
+      </button>
 
-    <!-- Separador -->
-    <div class="flex items-center my-4">
-      <hr class="flex-grow border-gray-300" />
-      <span class="px-2 text-sm text-gray-500">o inicia sesión con tu correo electrónico</span>
-      <hr class="flex-grow border-gray-300" />
-    </div>
-
-    <!-- Formulario -->
-    <form (ngSubmit)="login()" class="space-y-4" autocomplete="off">
-      <!-- Correo -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
-        <input type="email"
-               [(ngModel)]="correo"
-               name="correo"
-               required
-               autocomplete="off"
-               class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:border-blue-500" />
+      <!-- Separador -->
+      <div class="flex items-center my-4">
+        <hr class="flex-grow border-gray-300" />
+        <span class="px-3 text-sm text-gray-500">o con tu correo</span>
+        <hr class="flex-grow border-gray-300" />
       </div>
 
-      <!-- Contraseña -->
-      <div>
-        <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
-        <input type="password"
-               [(ngModel)]="password"
-               name="password"
-               required
-               autocomplete="new-password"
-               class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-1 focus:ring-blue-500 focus:border-blue-500" />
+      <!-- Formulario -->
+      <form (ngSubmit)="login()" class="space-y-4" autocomplete="off">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Correo electrónico</label>
+          <input type="email"
+                 [(ngModel)]="correo"
+                 name="correo"
+                 required
+                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm" />
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Contraseña</label>
+          <input type="password"
+                 [(ngModel)]="password"
+                 name="password"
+                 required
+                 class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition shadow-sm" />
+        </div>
+
+        <button type="submit"
+          [disabled]="cargando"
+          class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-2 rounded-lg shadow-md hover:shadow-lg transition duration-300">
+          {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
+        </button>
+      </form>
+
+      <!-- Links -->
+      <div class="mt-6 text-center text-sm text-gray-600">
+        <p>
+          ¿Olvidaste tu contraseña?
+          <a href="#" class="text-blue-600 hover:underline font-medium">Restablecer</a>
+        </p>
+        <p class="mt-2">
+          ¿Aún no tienes una cuenta?
+          <a routerLink="/perfil" class="text-blue-600 hover:underline font-medium">Crear cuenta</a>
+        </p>
       </div>
-
-      <!-- 🔹 Mensaje dinámico -->
-      <div *ngIf="mensaje" class="text-center text-sm font-medium"
-           [ngClass]="esExito ? 'text-green-600' : 'text-red-600'">
-        {{ mensaje }}
-      </div>
-
-      <!-- Botón Iniciar sesión -->
-      <button type="submit"
-        [disabled]="cargando"
-        class="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 rounded-md transition">
-  {{ cargando ? 'Ingresando...' : 'Iniciar sesión' }}
-</button>
-    </form>
-
-    <!-- Links -->
-    <div class="mt-4 text-center text-sm text-gray-600">
-      <p>
-        ¿Olvidaste tu contraseña?
-        <a href="#" class="text-blue-600 hover:underline font-medium">Restablecer</a>
-      </p>
-      <p class="mt-2">
-        ¿Aún no tienes una cuenta?
-        <a routerLink="/perfil" class="text-blue-600 hover:underline font-medium">Crear cuenta</a>
-      </p>
     </div>
   </div>
 </div>
+
+
+
+
 
