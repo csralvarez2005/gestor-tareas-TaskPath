@@ -1,14 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 import { Proyecto } from '../../app/models/proyecto-dto.model';
 import { Usuario } from '../../app/models/usuario.model';
-import { Estudiante } from '../../app/models/estudiante.model';
+import { EstudianteSimple } from '../models/EstudianteSimple'; // 👈 usamos el modelo simplificado
 
 @Injectable({ providedIn: 'root' })
 export class ProyectoService {
+  // ✅ URL base que debe apuntar al controlador del backend
   private baseUrl = 'http://localhost:4201/proyectos';
-  private estudiantesUrl = 'http://localhost:4201/estudiantes';
+  private estudiantesUrl = 'http://localhost:4201/estudiantes'; // Este URL puede variar dependiendo del backend
+  private programasUrl = 'http://localhost:4201/programas/activos';  // ✅ URL corregida para los programas activos
 
   constructor(private http: HttpClient) {}
 
@@ -37,18 +39,29 @@ export class ProyectoService {
     return this.http.get<Proyecto[]>(`${this.baseUrl}/estudiante/${estudianteId}`);
   }
 
+  // 🔹 Listar proyectos por tutor
+  listarProyectosPorTutor(tutorId: number): Observable<Proyecto[]> {
+    return this.http.get<Proyecto[]>(`${this.baseUrl}/tutor/${tutorId}`);
+  }
+
   // 🔹 Listar proyectos por creador
   listarProyectosPorCreador(creadorId: number): Observable<Proyecto[]> {
     return this.http.get<Proyecto[]>(`${this.baseUrl}/creador/${creadorId}`);
   }
 
-  // 🔹 Listar todos los tutores (desde ProyectoController)
+  // 🔹 Listar todos los tutores disponibles
   listarTutores(): Observable<Usuario[]> {
-    return this.http.get<Usuario[]>(`${this.baseUrl}/tutores`);
+    return this.http.get<Usuario[]>(`http://localhost:4201/usuarios/tutores`);
   }
 
-  // 🔹 Listar estudiantes (para selects en formularios)
-  listarEstudiantes(): Observable<Estudiante[]> {
-    return this.http.get<Estudiante[]>(this.estudiantesUrl);
+  // 🔹 Listar todos los estudiantes disponibles (simplificados)
+  listarEstudiantes(): Observable<EstudianteSimple[]> {
+    return this.http.get<{ content: EstudianteSimple[] }>(this.estudiantesUrl)
+      .pipe(map(response => response.content));   // 👈 extraemos directamente el array
+  }
+
+  // 🔹 Listar todos los programas activos
+  listarProgramas(): Observable<any[]> {
+    return this.http.get<any[]>(this.programasUrl); // Usamos el URL correcto
   }
 }

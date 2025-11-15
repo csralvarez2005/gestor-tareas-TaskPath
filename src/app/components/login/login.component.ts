@@ -4,7 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import { AuthResponse } from '../../models/auth-response.model';
-import { NotificationService } from '../../services/notification.service';
+import Swal from 'sweetalert2';   // 👈 Importa SweetAlert2
 
 @Component({
   selector: 'app-login',
@@ -20,13 +20,19 @@ export class LoginComponent {
 
   constructor(
     private authService: AuthService,
-    private router: Router,
-    private notify: NotificationService   
+    private router: Router
   ) {}
 
   login() {
     if (!this.correo || !this.password) {
-      this.notify.info('Por favor ingresa correo y contraseña');
+      Swal.fire({
+        title: 'Atención',
+        text: 'Por favor ingresa correo y contraseña',
+        icon: 'info',
+        timer: 5000,
+        timerProgressBar: true,
+        showConfirmButton: false
+      });
       return;
     }
 
@@ -34,22 +40,52 @@ export class LoginComponent {
 
     this.authService.login(this.correo, this.password).subscribe({
       next: (usuario: AuthResponse) => {
-        this.notify.success(`Bienvenido ${usuario.nombre} 👋`);
-
-        localStorage.setItem('usuario', JSON.stringify(usuario));
         this.cargando = false;
+        localStorage.setItem('usuario', JSON.stringify(usuario));
 
-        setTimeout(() => this.router.navigate(['/tasks']), 1000);
+        // ✅ Mensaje de bienvenida con SweetAlert2
+        Swal.fire({
+          title: '¡Acceso concedido!',
+          html: `Bienvenido <b>${usuario.nombre}</b> al sistema <b>TaskPath</b>`,
+          icon: 'success',
+          timer: 10000,          // ⏳ dura 10 segundos
+          timerProgressBar: true,
+          showConfirmButton: false,
+          position: 'center'
+        });
+
+        const rol = usuario.cargo?.nombreCargo?.toUpperCase();
+
+        if (rol === 'ADMINISTRADOR' || rol === 'COORDINADOR DE PRACTICAS' || rol === 'TUTOR') {
+          this.router.navigate(['/panel-admin']);
+        } else if (rol === 'ESTUDIANTE') {
+          this.router.navigate(['/panel-estudiante']);
+        } else {
+          this.router.navigate(['/tasks']);
+        }
       },
       error: (err) => {
-        if (err.status === 401) {
-          this.notify.error('Correo o contraseña incorrectos ❌');
-        } else {
-          this.notify.error('Error en el servidor. Intenta más tarde ⚠️');
-        }
         this.cargando = false;
+        if (err.status === 401) {
+          Swal.fire({
+            title: 'Acceso denegado',
+            text: 'Credenciales incorrectas',
+            icon: 'error',
+            timer: 5000,
+            timerProgressBar: true,
+            showConfirmButton: false
+          });
+        } else {
+          Swal.fire({
+            title: 'Error',
+            text: 'Error en el servidor. Intenta más tarde',
+            icon: 'error',
+            timer: 5000,
+            timerProgressBar: true,
+            showConfirmButton: false
+          });
+        }
       }
     });
   }
 }
-

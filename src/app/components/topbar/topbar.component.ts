@@ -44,6 +44,11 @@ export class TopbarComponent implements OnInit {
     return this.usuario?.nombre?.charAt(0).toUpperCase() ?? 'U';
   }
 
+ 
+  get rol(): string {
+    return this.usuario?.cargo?.nombreCargo?.toUpperCase() ?? '';
+  }
+
   logout() {
     this.authService.logout();
     this.router.navigate(['/login']);

@@ -1,113 +1,132 @@
-<form
-  (ngSubmit)="crear()"
-  class="bg-white rounded-lg shadow-md p-6 space-y-4 text-[13px] text-gray-800 w-full max-w-md mx-auto">
+<!-- Fondo modal centrado -->
+<div class="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
+  <div *ngIf="cargando" class="spinner-container">
+  <div class="spinner"></div>
+</div>
+  <!-- Caja del formulario -->
+  <div class="w-full max-w-xl bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col p-4">
 
-  <!-- Encabezado con usuario -->
-  <div class="flex items-center justify-center gap-2 mb-4">
-  <img *ngIf="usuario?.imagen; else inicial"
-       [src]="usuario?.imagen"
-       alt="avatar"
-       class="w-8 h-8 rounded-full object-cover">
-  <ng-template #inicial>
-    <div class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center text-[12px] font-bold">
-      {{ inicialUsuario }}
+    <!-- Encabezado compacto -->
+    <div class="bg-blue-600 text-white text-center py-2 px-3 rounded-md mb-3">
+      <div class="w-7 h-7 bg-white text-blue-600 rounded-full flex items-center justify-center mx-auto mb-1 font-bold text-sm shadow">
+        !
+      </div>
+      <h2 class="text-sm font-bold leading-tight">Crear nuevo proyecto</h2>
+      <p class="text-[10px] opacity-90 leading-none">Ingresa los datos para registrarlo</p>
     </div>
-  </ng-template>
-  <h2 class="text-lg font-semibold text-gray-900">Crear proyecto</h2>
+
+    <!-- FORM sin scroll -->
+    <form (ngSubmit)="crear()" #proyectoForm="ngForm" class="space-y-2">
+      
+      <!-- Programa -->
+      <div>
+        <label for="programa" class="block text-xs font-medium text-gray-700">Programa</label>
+<select id="programa"
+        [(ngModel)]="proyecto.programaId"
+        name="programaId"
+        (change)="onProgramaSeleccionado(proyecto.programaId)"
+        class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+  <option [ngValue]="null">-- Selecciona un programa --</option>
+  <option *ngFor="let programa of programas" [ngValue]="programa.id">
+    {{ programa.nombre }}
+  </option>
+</select>
+      </div>
+
+      <!-- Estudiante y Tutor en la misma fila -->
+      <div class="flex gap-2">
+        <!-- Estudiante -->
+        <div class="w-1/2">
+          <label for="estudiante" class="block text-xs font-medium text-gray-700">Estudiante</label>
+<select id="estudiante" 
+        [(ngModel)]="proyecto.estudianteId" 
+        name="estudianteId" 
+        class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+    <option [ngValue]="null">-- Selecciona un estudiante --</option>
+    <option *ngFor="let estudiante of estudiantes" [ngValue]="estudiante.id">
+        {{ estudiante.nombre }} ({{ estudiante.estado }})
+    </option>
+</select>
+        </div>
+
+        <!-- Tutor -->
+        <div class="w-1/2">
+          <label for="tutor" class="block text-xs font-medium text-gray-700">Tutor</label>
+          <select id="tutor"
+                  [(ngModel)]="proyecto.tutorId"
+                  name="tutorId"
+                  class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+            <option [ngValue]="null">-- Selecciona un tutor --</option>
+            <option *ngFor="let tutor of tutores" [ngValue]="tutor.id">
+              {{ tutor.nombre }}
+            </option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Título -->
+      <div>
+        <label for="titulo" class="block text-xs font-medium text-gray-700">Título</label>
+        <input id="titulo" type="text"
+               [(ngModel)]="proyecto.titulo"
+               name="titulo"
+               required
+               class="w-full border border-gray-300 rounded px-2 py-1 text-sm" />
+      </div>
+
+      <!-- Descripción -->
+      <div>
+        <label for="descripcion" class="block text-xs font-medium text-gray-700">Descripción</label>
+        <textarea id="descripcion"
+                  [(ngModel)]="proyecto.descripcion"
+                  name="descripcion"
+                  class="w-full border border-gray-300 rounded px-2 py-1 text-sm resize-none"></textarea>
+      </div>
+
+      <!-- Fecha inicio y Fecha fin en la misma fila -->
+      <div class="flex gap-2">
+        <!-- Fecha inicio -->
+        <div class="w-1/2">
+          <label for="fechaInicio" class="block text-xs font-medium text-gray-700">Fecha inicio</label>
+          <input id="fechaInicio" type="date"
+                 [(ngModel)]="proyecto.fechaInicio"
+                 name="fechaInicio"
+                 required
+                 class="w-full border border-gray-300 rounded px-2 py-1 text-sm" />
+        </div>
+
+        <!-- Fecha fin -->
+        <div class="w-1/2">
+          <label for="fechaFin" class="block text-xs font-medium text-gray-700">Fecha fin</label>
+          <input id="fechaFin" type="date"
+                 [(ngModel)]="proyecto.fechaFin"
+                 name="fechaFin"
+                 class="w-full border border-gray-300 rounded px-2 py-1 text-sm" />
+        </div>
+      </div>
+
+      <!-- Botón -->
+      <button type="submit"
+              [disabled]="cargando"
+              class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition text-sm">
+        Crear Proyecto
+      </button>
+
+      <!-- Mensaje -->
+      <div *ngIf="mensaje" class="text-center text-xs text-red-600 mt-1">
+        {{ mensaje }}
+      </div>
+    </form>
+  </div>
 </div>
 
-  <!-- Campo: Título -->
-  <div>
-    <label class="block mb-1 font-medium">Título</label>
-    <input
-      [(ngModel)]="proyecto.titulo"
-      name="titulo"
-      required
-      placeholder="Nombre del proyecto"
-      class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-  </div>
 
-  <!-- Campo: Descripción -->
-  <div>
-    <label class="block mb-1 font-medium">Descripción</label>
-    <textarea
-      [(ngModel)]="proyecto.descripcion"
-      name="descripcion"
-      rows="3"
-      placeholder="Describe el proyecto"
-      class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm resize-none focus:outline-none focus:ring-1 focus:ring-blue-500"></textarea>
-  </div>
 
-  <!-- Campos: Fechas -->
-  <div class="grid grid-cols-2 gap-4">
-    <div>
-      <label class="block mb-1 font-medium">Fecha Inicio</label>
-      <input
-        type="date"
-        [(ngModel)]="proyecto.fechaInicio"
-        name="fechaInicio"
-        required
-        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-    </div>
-    <div>
-      <label class="block mb-1 font-medium">Fecha Fin</label>
-      <input
-        type="date"
-        [(ngModel)]="proyecto.fechaFin"
-        name="fechaFin"
-        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
-    </div>
-  </div>
 
-  <!-- Selects dinámicos -->
-  <div class="space-y-4">
-    <!-- Estudiante -->
-    <div>
-      <label class="block mb-1 font-medium">Estudiante</label>
-      <select
-        [(ngModel)]="proyecto.estudianteId"
-        name="estudianteId"
-        required
-        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
-        <option [ngValue]="null" disabled selected>Seleccione un estudiante</option>
-        <option *ngFor="let est of estudiantes" [value]="est.id">{{ est.nombre }}</option>
-      </select>
-    </div>
 
-    <!-- Tutor -->
-    <div>
-      <label class="block mb-1 font-medium">Tutor</label>
-      <select
-        [(ngModel)]="proyecto.tutorId"
-        name="tutorId"
-        required
-        class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500">
-        <option [ngValue]="null" disabled selected>Seleccione un tutor</option>
-        <option *ngFor="let tutor of tutores" [value]="tutor.id">{{ tutor.nombre }}</option>
-      </select>
-    </div>
-  </div>
 
-  <!-- Botones -->
-  <div class="flex justify-end space-x-2 pt-4">
-    <button
-      type="button"
-      (click)="cerrar.emit()"
-      class="px-4 py-2 text-sm rounded-md border border-gray-300 text-gray-700 hover:bg-gray-100 transition">
-      Cancelar
-    </button>
-    <button
-      type="submit"
-      [disabled]="cargando"
-      class="px-4 py-2 text-sm rounded-md bg-blue-600 text-white hover:bg-blue-700 transition">
-      {{ cargando ? 'Creando...' : 'Crear Proyecto' }}
-    </button>
-  </div>
 
-  <!-- Mensaje -->
-  <p *ngIf="mensaje" class="text-sm mt-2" [ngClass]="mensaje.includes('✅') ? 'text-green-600' : 'text-red-600'">
-    {{ mensaje }}
-  </p>
-</form>
+
+
 
 

@@ -1,100 +1,173 @@
-<div class="max-w-3xl mx-auto bg-white shadow-md rounded-lg p-6">
-  <h2 class="text-xl font-bold mb-6 text-center text-gray-700">Registro de Estudiante</h2>
+<div class="page-container">
+  <div class="form-container">
+    
+    <!-- Encabezado -->
+    <h2 class="form-title">
+      {{ editando ? 'Actualizar Estudiante' : 'Registro de Estudiante' }}
+    </h2>
 
-  <form [formGroup]="form" (ngSubmit)="guardar()" class="grid grid-cols-1 md:grid-cols-2 gap-4" autocomplete="off">
-
-    <!-- Tipo Documento -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Tipo Documento</label>
-      <select formControlName="tipoDocumento" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
-        <option value="" disabled>Seleccione</option>
-        <option value="CC">CC</option>
-        <option value="TI">TI</option>
-      </select>
+    <!-- Mensaje accesible para lectores de pantalla -->
+    <div aria-live="polite" class="sr-only">
+      Estás en el paso {{ pasoActual }} de 4
     </div>
 
-    <!-- Documento -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Documento</label>
-      <input type="text" formControlName="documento" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
+    <!-- Progreso de pasos -->
+    <div class="steps" role="tablist" aria-label="Progreso de registro">
+      <div
+        *ngFor="let paso of ['Personal','Contacto','Académica','Salud']; let i = index"
+        class="step"
+        role="tab"
+        [attr.aria-selected]="pasoActual === i + 1"
+        [attr.aria-current]="pasoActual === i + 1 ? 'step' : null"
+        tabindex="0"
+        (click)="irAPaso(i + 1)"
+      >
+        <div class="step-number" [class.active]="pasoActual === i + 1">{{ i + 1 }}</div>
+        <div class="step-label">{{ paso }}</div>
+      </div>
     </div>
 
-    <!-- Nombre completo -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Nombre completo</label>
-      <input type="text" formControlName="nombre" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-    </div>
+    <form [formGroup]="form" (ngSubmit)="guardar()" autocomplete="off">
+      
+      <!-- PASO 1 -->
+      <div class="step-content" [class.active]="pasoActual === 1">
+        <h3 class="section-title">Información Personal</h3>
+        <div class="grid">
+          <div>
+            <label>Tipo Documento</label>
+            <select formControlName="tipoDocumento">
+              <option value="">Seleccione</option>
+              <option value="CC">Cédula de Ciudadanía</option>
+              <option value="TI">Tarjeta de Identidad</option>
+              <option value="PASAPORTE">Pasaporte</option>
+              <option value="CE">Cédula de Extranjería</option>
+            </select>
+          </div>
 
-    <!-- Sexo -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Sexo</label>
-      <select formControlName="sexo" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
-        <option value="" disabled>Seleccione</option>
-        <option value="MASCULINO">MASCULINO</option>
-        <option value="FEMENINO">FEMENINO</option>
-      </select>
-    </div>
+          <div>
+            <label>Documento</label>
+            <input type="text" formControlName="documento" />
+          </div>
 
-    <!-- Semestre -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Semestre</label>
-      <input type="number" formControlName="semestre" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-    </div>
+          <div>
+            <label>Nombre completo</label>
+            <input type="text" formControlName="nombre" />
+          </div>
 
-    <!-- Programa -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Programa Académico</label>
-      <select formControlName="programaId" (change)="onProgramaChange($event)" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300">
-        <option value="" disabled selected>Seleccione un programa</option>
-        <option *ngFor="let p of programas" [value]="p.id">{{ p.nombre }}</option>
-      </select>
-    </div>
+          <div>
+            <label>Sexo</label>
+            <select formControlName="sexo">
+              <option value="">Seleccione</option>
+              <option value="MASCULINO">Masculino</option>
+              <option value="FEMENINO">Femenino</option>
+              <option value="OTRO">Otro</option>
+            </select>
+          </div>
 
-    <!-- Celular -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Celular</label>
-      <input type="text" formControlName="celular" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-    </div>
+          <div>
+            <label>Lugar de nacimiento</label>
+            <input type="text" formControlName="lugarNacimiento" />
+          </div>
 
-    <!-- Correo -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Correo</label>
-      <input type="email" formControlName="correo" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg focus:ring focus:ring-blue-300" />
-    </div>
+          <div>
+            <label>Fecha de nacimiento</label>
+            <input type="date" formControlName="fechaNacimiento" />
+          </div>
 
-    <!-- Imagen -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Foto (opcional)</label>
-      <input type="file" (change)="onImagenSelected($event)" accept="image/*" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg" />
-    </div>
+          <div>
+            <label>Estado civil</label>
+            <select formControlName="estadoCivil">
+              <option value="">Seleccione</option>
+              <option value="SOLTERO">Soltero</option>
+              <option value="CASADO">Casado</option>
+              <option value="UNION_LIBRE">Unión Libre</option>
+              <option value="DIVORCIADO">Divorciado</option>
+            </select>
+          </div>
 
-    <!-- Currículo -->
-    <div>
-      <label class="block mb-1 text-sm font-medium text-gray-600">Currículo (PDF opcional)</label>
-      <input type="file" (change)="onCurriculoSelected($event)" accept="application/pdf" autocomplete="off"
-        class="w-full border px-3 py-2 rounded-lg" />
-    </div>
+          <div>
+            <label>Número de hijos</label>
+            <input type="number" formControlName="numeroHijos" />
+          </div>
+        </div>
+      </div>
 
-    <!-- Botón (ocupa 2 columnas en pantallas grandes) -->
-    <div class="md:col-span-2">
-      <button type="submit"
-        [disabled]="cargando"
-        class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition">
-        {{ cargando ? 'Guardando...' : 'Guardar Estudiante' }}
-      </button>
-    </div>
+      <!-- PASO 2 -->
+      <div class="step-content" [class.active]="pasoActual === 2">
+        <h3 class="section-title">Información de Contacto</h3>
+        <div class="grid">
+          <div><label>Dirección</label><input type="text" formControlName="direccion" /></div>
+          <div><label>Barrio</label><input type="text" formControlName="barrio" /></div>
+          <div><label>Celular</label><input type="text" formControlName="celular" /></div>
+          <div><label>Correo electrónico</label><input type="email" formControlName="correo" /></div>
+          <div><label>Licencia de conducción</label><input type="text" formControlName="licenciaConduccion" /></div>
+          <div><label>Libreta militar</label><input type="text" formControlName="libretaMilitar" /></div>
+        </div>
+      </div>
 
-  </form>
+      <!-- PASO 3 -->
+      <div class="step-content" [class.active]="pasoActual === 3">
+        <h3 class="section-title">Formación Académica</h3>
+        <div class="grid">
+          <div><label>Semestre actual</label><input type="number" formControlName="semestre" /></div>
+          <div>
+            <label>Programa Académico</label>
+            <select formControlName="programaId">
+              <option value="">Seleccione un programa</option>
+              <option *ngFor="let p of programas" [value]="p.id">{{ p.nombre }}</option>
+            </select>
+          </div>
+          <div><label>Nivel Educativo</label><input type="text" formControlName="nivelEducativo" /></div>
+          <div><label>Institución Educativa</label><input type="text" formControlName="colegio" /></div>
+          <div><label>Estudios Superiores</label><input type="text" formControlName="estudiosSuperiores" /></div>
+          <div><label>Título Obtenido</label><input type="text" formControlName="tituloObtenido" /></div>
+        </div>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="step-content" [class.active]="pasoActual === 4">
+        <h3 class="section-title">Información de Salud</h3>
+        <div class="grid">
+          <div><label>EPS</label><input type="text" formControlName="eps" /></div>
+          <div>
+            <label>Tipo de EPS</label>
+            <select formControlName="tipoEps">
+              <option value="">Seleccione</option>
+              <option value="Contributivo">Contributivo</option>
+              <option value="Subsidiado">Subsidiado</option>
+            </select>
+          </div>
+          <div><label>Foto (opcional)</label><input type="file" (change)="onImagenSelected($event)" accept="image/*" /></div>
+          <div><label>Currículo (PDF opcional)</label><input type="file" (change)="onCurriculoSelected($event)" accept="application/pdf" /></div>
+        </div>
+      </div>
+
+      <!-- Navegación -->
+      <div class="nav-buttons">
+        <button type="button" [disabled]="pasoActual === 1" (click)="cambiarPaso(-1)" class="btn-secondary">
+          ← Anterior
+        </button>
+
+        <button type="button" *ngIf="pasoActual < 4" (click)="cambiarPaso(1)" class="btn-primary">
+          Siguiente →
+        </button>
+
+        <button type="submit" *ngIf="pasoActual === 4" [disabled]="form.invalid" class="btn-success">
+          {{ editando ? 'Actualizar Estudiante' : 'Guardar Estudiante' }}
+        </button>
+      </div>
+    </form>
+  </div>
 </div>
+
+
+
+
+
+
+
+
+
 
 
 

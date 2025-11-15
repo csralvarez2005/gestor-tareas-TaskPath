@@ -1,16 +1,24 @@
 import { Routes } from '@angular/router';
+
+// Componentes principales
 import { LoginComponent } from './components/login/login.component';
 import { PerfilComponent } from './components/perfil/perfil.component';
 import { TasksComponent } from './components/tasks/tasks.component';
 import { EstudianteListComponent } from './components/estudiante-list/estudiante-list.component';
 import { EstudianteFormComponent } from './components/estudiante-form/estudiante-form.component';
+import { CrearProyectoComponent } from './components/crear-proyecto/crear-proyecto.component';
+import { ListarProyectoComponent } from './components/listar-proyecto/listar-proyecto.component';
+
+// Layouts
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
 import { MainLayoutComponent } from './layouts/main-layout/main-layout.component';
+
+// Guards
 import { AuthGuard } from './guards/auth.guard';
-import { CrearProyectoComponent } from './components/crear-proyecto/crear-proyecto.component';
-import { ListarProyectoComponent } from './components/listar-proyecto/listar-proyecto.component'; // 👈 nuevo import
 
 export const routes: Routes = [
+
+ 
   {
     path: 'login',
     component: AuthLayoutComponent,
@@ -18,14 +26,8 @@ export const routes: Routes = [
       { path: '', component: LoginComponent }
     ]
   },
-  {
-    path: 'perfil',
-    component: AuthLayoutComponent,
-    children: [    
-      { path: '', component: PerfilComponent },     
-      { path: ':id', component: PerfilComponent }
-    ]
-  },
+
+
   {
     path: '',
     component: MainLayoutComponent,
@@ -33,14 +35,18 @@ export const routes: Routes = [
     children: [
       { path: 'tasks', component: TasksComponent },
       { path: 'estudiantes', component: EstudianteListComponent },
-      { path: 'estudiantes/nuevo', component: EstudianteFormComponent }, 
-      { path: 'crear-proyecto', component: CrearProyectoComponent }, 
-      { path: 'proyectos', component: ListarProyectoComponent }, 
+      { path: 'estudiantes/nuevo', component: EstudianteFormComponent },
+      { path: 'crear-proyecto', component: CrearProyectoComponent },
+      { path: 'proyectos', component: ListarProyectoComponent },      
+      { path: 'perfil/:id', component: PerfilComponent },
+      { path: 'perfil/estudiante/:id', component: EstudianteFormComponent },     
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }
     ]
   },
-  { path: '**', redirectTo: '' }
+
+ { path: '**', redirectTo: '' }
 ];
+
 
 
 

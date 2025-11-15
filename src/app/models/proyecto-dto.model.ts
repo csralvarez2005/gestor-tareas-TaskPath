@@ -1,13 +1,11 @@
 export interface Proyecto {
-  id?: number;               
+  id?: number;
   titulo: string;
   descripcion?: string;
-  fechaInicio: string;        
-  fechaFin?: string;
-  estudianteId: number;
-  nombreEstudiante?: string;
-  tutorId: number;
-  nombreTutor?: string;
-    creadorId: number;
-  nombreCreador?: string;
+  fechaInicio: string;
+  fechaFin?: string | null;
+  estudianteId: number | null;
+  tutorId: number | null;
+  creadorId: number | null;
+  programaId: number | null;  
 }
