@@ -18,6 +18,7 @@
           <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Estudiante</th>
           <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Tutor</th>
           <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Creador</th>
+          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Acciones</th> <!-- Columna para las acciones -->
         </tr>
       </thead>
       <tbody>
@@ -41,6 +42,13 @@
           <!-- 🔹 Creador -->
           <td class="px-4 py-3 text-sm text-gray-700">
             {{ proyecto.nombreCreador }}
+          </td>
+
+          <!-- Botón de actualizar -->
+          <td class="px-4 py-3 text-sm text-gray-700">
+            <button (click)="editarProyecto(proyecto.id)" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
+              Actualizar
+            </button>
           </td>
         </tr>
       </tbody>

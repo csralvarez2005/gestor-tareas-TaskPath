@@ -1,13 +1,19 @@
 <!-- Fondo modal centrado -->
 <div class="fixed inset-0 bg-black/30 flex items-center justify-center z-50">
   <div *ngIf="cargando" class="spinner-container">
-  <div class="spinner"></div>
-</div>
+    <div class="spinner"></div>
+  </div>
+
   <!-- Caja del formulario -->
   <div class="w-full max-w-xl bg-white rounded-xl shadow-lg border border-gray-200 flex flex-col p-4">
 
     <!-- Encabezado compacto -->
-    <div class="bg-blue-600 text-white text-center py-2 px-3 rounded-md mb-3">
+    <div class="bg-blue-600 text-white text-center py-2 px-3 rounded-md mb-3 relative">
+      <!-- Botón para cerrar el modal -->
+      <div class="absolute top-2 right-2 cursor-pointer text-white" (click)="cerrar.emit()">
+        <span class="text-xl font-bold">×</span> <!-- "X" para cerrar -->
+      </div>
+
       <div class="w-7 h-7 bg-white text-blue-600 rounded-full flex items-center justify-center mx-auto mb-1 font-bold text-sm shadow">
         !
       </div>
@@ -21,16 +27,16 @@
       <!-- Programa -->
       <div>
         <label for="programa" class="block text-xs font-medium text-gray-700">Programa</label>
-<select id="programa"
-        [(ngModel)]="proyecto.programaId"
-        name="programaId"
-        (change)="onProgramaSeleccionado(proyecto.programaId)"
-        class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
-  <option [ngValue]="null">-- Selecciona un programa --</option>
-  <option *ngFor="let programa of programas" [ngValue]="programa.id">
-    {{ programa.nombre }}
-  </option>
-</select>
+        <select id="programa"
+                [(ngModel)]="proyecto.programaId"
+                name="programaId"
+                (change)="onProgramaSeleccionado(proyecto.programaId)"
+                class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+          <option [ngValue]="null">-- Selecciona un programa --</option>
+          <option *ngFor="let programa of programas" [ngValue]="programa.id">
+            {{ programa.nombre }}
+          </option>
+        </select>
       </div>
 
       <!-- Estudiante y Tutor en la misma fila -->
@@ -38,15 +44,15 @@
         <!-- Estudiante -->
         <div class="w-1/2">
           <label for="estudiante" class="block text-xs font-medium text-gray-700">Estudiante</label>
-<select id="estudiante" 
-        [(ngModel)]="proyecto.estudianteId" 
-        name="estudianteId" 
-        class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
-    <option [ngValue]="null">-- Selecciona un estudiante --</option>
-    <option *ngFor="let estudiante of estudiantes" [ngValue]="estudiante.id">
-        {{ estudiante.nombre }} ({{ estudiante.estado }})
-    </option>
-</select>
+          <select id="estudiante" 
+                  [(ngModel)]="proyecto.estudianteId" 
+                  name="estudianteId" 
+                  class="w-full border border-gray-300 rounded px-2 py-1 text-sm">
+            <option [ngValue]="null">-- Selecciona un estudiante --</option>
+            <option *ngFor="let estudiante of estudiantes" [ngValue]="estudiante.id">
+                {{ estudiante.nombre }} ({{ estudiante.estado }})
+            </option>
+          </select>
         </div>
 
         <!-- Tutor -->
@@ -110,15 +116,11 @@
               [disabled]="cargando"
               class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition text-sm">
         Crear Proyecto
-      </button>
-
-      <!-- Mensaje -->
-      <div *ngIf="mensaje" class="text-center text-xs text-red-600 mt-1">
-        {{ mensaje }}
-      </div>
+      </button>   
     </form>
   </div>
 </div>
+
 
 
 

@@ -7,5 +7,8 @@ export interface Proyecto {
   estudianteId: number | null;
   tutorId: number | null;
   creadorId: number | null;
-  programaId: number | null;  
+  programaId: number | null;
+  nombreEstudiante?: string; 
+  nombreTutor?: string;     
+  nombreCreador?: string;    
 }

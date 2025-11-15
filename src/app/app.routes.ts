@@ -37,7 +37,8 @@ export const routes: Routes = [
       { path: 'estudiantes', component: EstudianteListComponent },
       { path: 'estudiantes/nuevo', component: EstudianteFormComponent },
       { path: 'crear-proyecto', component: CrearProyectoComponent },
-      { path: 'proyectos', component: ListarProyectoComponent },      
+      { path: 'proyectos', component: ListarProyectoComponent },
+      { path: 'proyectos/editar/:id', component: CrearProyectoComponent },      
       { path: 'perfil/:id', component: PerfilComponent },
       { path: 'perfil/estudiante/:id', component: EstudianteFormComponent },     
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }

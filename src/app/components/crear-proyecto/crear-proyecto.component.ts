@@ -7,8 +7,8 @@ import { AuthService } from '../../services/auth.service';
 import { AuthResponse } from '../../models/auth-response.model';
 import { Usuario } from '../../models/usuario.model';
 import { EstudianteSimple } from '../../models/EstudianteSimple'; 
-import { AlertService } from '../../services/alert.service';  // Importamos el AlertService
-
+import { AlertService } from '../../services/alert.service';  
+import Swal from 'sweetalert2';  
 @Component({
   selector: 'app-crear-proyecto',
   standalone: true,
@@ -94,76 +94,108 @@ export class CrearProyectoComponent implements OnInit {
   }
 
   // Crear el proyecto con la información proporcionada
-crear(): void {
-  // Verificar que todos los campos obligatorios están llenos
-  if (
-    !this.proyecto.titulo || 
-    !this.proyecto.fechaInicio || 
-    this.proyecto.estudianteId === null || 
-    this.proyecto.tutorId === null || 
-    this.proyecto.programaId === null
-  ) {
-    this.mensaje = '⚠️ Debes completar todos los campos obligatorios';
-    console.log("Campos del proyecto:", this.proyecto);
-    this.alertService.warning(this.mensaje);  // Mostrar advertencia si falta algún campo
-    return;
+  crear(): void {
+    // Verificar que todos los campos obligatorios están llenos
+    if (
+      !this.proyecto.titulo || 
+      !this.proyecto.fechaInicio || 
+      this.proyecto.estudianteId === null || 
+      this.proyecto.tutorId === null || 
+      this.proyecto.programaId === null
+    ) {
+      this.mensaje = '⚠️ Debes completar todos los campos obligatorios';
+      console.log("Campos del proyecto:", this.proyecto);
+      
+      // Mostrar advertencia usando SweetAlert2
+      Swal.fire({
+        title: 'Atención',
+        text: this.mensaje,
+        icon: 'warning',
+        confirmButtonText: 'OK',
+      });
+      return;
+    }
+
+    this.cargando = true;
+    this.mensaje = '';
+
+    // Mostrar alerta de "espera" mientras se procesa la creación
+    Swal.fire({
+      title: 'Procesando...',
+      text: 'Por favor espere mientras se guarda la información',
+      allowOutsideClick: false,
+      didOpen: () => Swal.showLoading()  // Muestra el cargador de SweetAlert2
+    });
+
+    // Formatear fechas
+    const fechaInicioFormatted = new Date(this.proyecto.fechaInicio).toISOString().split('T')[0];
+    const fechaFinFormatted = this.proyecto.fechaFin ? new Date(this.proyecto.fechaFin).toISOString().split('T')[0] : null;
+
+    const dto: Proyecto = {
+      titulo: this.proyecto.titulo.trim(),
+      descripcion: this.proyecto.descripcion?.trim() || '',
+      fechaInicio: fechaInicioFormatted,
+      fechaFin: fechaFinFormatted,
+      estudianteId: Number(this.proyecto.estudianteId),
+      tutorId: Number(this.proyecto.tutorId),
+      creadorId: this.proyecto.creadorId,
+      programaId: this.proyecto.programaId !== null ? Number(this.proyecto.programaId) : null,
+    };
+
+    this.proyectoService.crearProyecto(dto).subscribe({
+      next: () => {
+        this.mensaje = '✅ Proyecto creado exitosamente';
+        this.cargando = false;
+        
+        // Mostrar mensaje de éxito con SweetAlert2
+        Swal.fire({
+          title: 'Éxito',
+          text: '¡Proyecto creado con éxito!',
+          icon: 'success',
+          timer: 4000,  // Duración de la alerta
+          timerProgressBar: true,
+          showConfirmButton: false  // No se necesita un botón de confirmación
+        });
+
+        // Limpiar los campos
+        this.proyecto = {
+          titulo: '',
+          descripcion: '',
+          fechaInicio: '',
+          fechaFin: '',
+          estudianteId: 0,
+          tutorId: 0,
+          creadorId: 0,
+          programaId: null,
+        };
+
+        // Cerrar el modal después de crear el proyecto
+        this.cerrar.emit();
+      },
+      error: (err) => {
+        this.mensaje = '❌ Error al crear el proyecto';
+        console.error(err);
+        this.cargando = false;
+        
+        // Mostrar mensaje de error con SweetAlert2
+        Swal.fire({
+          title: 'Error',
+          text: 'No se pudo crear el proyecto. Intenta nuevamente.',
+          icon: 'error',
+          timer: 4000,
+          timerProgressBar: true,
+          showConfirmButton: false
+        });
+      }
+    });
   }
 
-  this.cargando = true;
-  this.mensaje = '';
-
-  // Mostrar alerta de "espera" mientras se procesa la creación
-  this.alertService.info('Por favor espere, estamos procesando su solicitud...');
-
-  // Formatear fechas
-  const fechaInicioFormatted = new Date(this.proyecto.fechaInicio).toISOString().split('T')[0];
-  const fechaFinFormatted = this.proyecto.fechaFin ? new Date(this.proyecto.fechaFin).toISOString().split('T')[0] : null;
-
-  const dto: Proyecto = {
-    titulo: this.proyecto.titulo.trim(),
-    descripcion: this.proyecto.descripcion?.trim() || '',
-    fechaInicio: fechaInicioFormatted,
-    fechaFin: fechaFinFormatted,
-    estudianteId: Number(this.proyecto.estudianteId),
-    tutorId: Number(this.proyecto.tutorId),
-    creadorId: this.proyecto.creadorId,
-    programaId: this.proyecto.programaId !== null ? Number(this.proyecto.programaId) : null,
-  };
-
-  this.proyectoService.crearProyecto(dto).subscribe({
-    next: () => {
-      this.mensaje = '✅ Proyecto creado exitosamente';
-      this.cargando = false;
-      
-      // Mostrar mensaje de éxito
-      this.alertService.success('Proyecto creado exitosamente');
-      
-      // Reiniciar el formulario
-      this.proyecto = {
-        titulo: '',
-        descripcion: '',
-        fechaInicio: '',
-        fechaFin: '',
-        estudianteId: 0,
-        tutorId: 0,
-        creadorId: 0,
-        programaId: null,
-      };
-
-      // Limpiar los campos
-      this.cerrar.emit();
-    },
-    error: (err) => {
-      this.mensaje = '❌ Error al crear el proyecto';
-      console.error(err);
-      this.cargando = false;
-      
-      // Mostrar mensaje de error
-      this.alertService.error('Error al crear el proyecto. Por favor, inténtelo nuevamente.');
-    }
-  });
+  // Función para cerrar el modal
+  cerrarModal(): void {
+    this.cerrar.emit();
+  }
 }
-}
+
 
 
 

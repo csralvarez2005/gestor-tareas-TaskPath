@@ -64,4 +64,8 @@ export class ProyectoService {
   listarProgramas(): Observable<any[]> {
     return this.http.get<any[]>(this.programasUrl); // Usamos el URL correcto
   }
+    // 🔹 Actualizar un proyecto
+  actualizarProyecto(id: number, proyecto: Proyecto): Observable<Proyecto> {
+    return this.http.put<Proyecto>(`${this.baseUrl}/${id}`, proyecto);
+  }
 }

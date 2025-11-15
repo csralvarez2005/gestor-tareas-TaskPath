@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ProyectoService } from '../../services/proyecto.service';
 import { Proyecto } from '../../models/proyecto-dto.model';
+import { Router } from '@angular/router';  // Para redirigir al formulario de actualización
 
 @Component({
   selector: 'app-listar-proyecto',
@@ -16,7 +17,7 @@ export class ListarProyectoComponent implements OnInit {
   cargando = false;
   mensaje = '';
 
-  constructor(private proyectoService: ProyectoService) {}
+  constructor(private proyectoService: ProyectoService, private router: Router) {}
 
   ngOnInit(): void {
     this.cargarProyectos();
@@ -35,5 +36,15 @@ export class ListarProyectoComponent implements OnInit {
         this.cargando = false;
       }
     });
+  }
+
+  // Método para redirigir al formulario de edición con el ID del proyecto
+   // Método para redirigir al formulario de edición con el ID del proyecto
+  editarProyecto(id: number | undefined): void {
+    if (id) {  // Asegurarse de que `id` no sea undefined
+      this.router.navigate([`/proyectos/editar/${id}`]);
+    } else {
+      console.error('ID del proyecto no válido');
+    }
   }
 }
