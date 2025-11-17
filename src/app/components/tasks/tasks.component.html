@@ -26,9 +26,24 @@
     </div>
 
     <!-- Crear tarea -->
-    <div class="text-blue-500 text-xs mt-1 hover:underline cursor-pointer">
-      + Crear tarea
+  <section class="flex-1 overflow-y-auto p-4 space-y-6 text-[13px] leading-tight">
+  <!-- Tareas activas -->
+  <div class="border-b border-gray-200 pb-1">
+    <div class="flex items-center justify-between py-1">
+      <!-- Aquí tienes el botón de "Crear tarea" -->
+      <div class="text-blue-500 text-xs mt-1 hover:underline cursor-pointer" (click)="openModal()">
+        + Crear tarea
+      </div>
     </div>
+  </div>
+
+  <!-- Aquí agregas el modal de tarea, y lo mostrarás cuando isModalOpen sea true -->
+  <app-tarea-modal
+    *ngIf="isModalOpen"
+    [isModalOpen]="isModalOpen"
+    (close)="closeModal()">
+  </app-tarea-modal>
+</section>
   </div>
 
   <!-- Tareas completadas -->

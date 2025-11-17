@@ -15,6 +15,7 @@ import { MainLayoutComponent } from './layouts/main-layout/main-layout.component
 
 // Guards
 import { AuthGuard } from './guards/auth.guard';
+import { TareaModalComponent } from './components/tarea-modal/tarea-modal.component';
 
 export const routes: Routes = [
 
@@ -40,7 +41,8 @@ export const routes: Routes = [
       { path: 'proyectos', component: ListarProyectoComponent },
       { path: 'proyectos/editar/:id', component: CrearProyectoComponent },      
       { path: 'perfil/:id', component: PerfilComponent },
-      { path: 'perfil/estudiante/:id', component: EstudianteFormComponent },     
+      { path: 'perfil/estudiante/:id', component: EstudianteFormComponent },
+      { path: 'crear-tarea', component: TareaModalComponent },     
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }
     ]
   },

@@ -7,51 +7,71 @@
 
   <!-- Tabla -->
   <div *ngIf="!cargando && proyectos.length > 0" class="overflow-x-auto">
-    <table class="min-w-full border-collapse">
+    
+    <table class="min-w-full border-collapse text-sm table-fixed">
       <thead>
-        <tr class="bg-blue-600 text-white">
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">ID</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Título</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Descripción</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Fecha inicio</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Fecha fin</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Estudiante</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Tutor</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Creador</th>
-          <th class="text-left text-xs font-semibold uppercase tracking-wide px-4 py-3">Acciones</th> <!-- Columna para las acciones -->
+        <tr class="bg-blue-600 text-white text-xs">
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/6">Título</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-2/6">Descripción</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/12">Inicio</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/12">Fin</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/6">Estudiante</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/6">Tutor</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-1/6">Creador</th>
+          <th class="px-2 py-2 text-left uppercase tracking-wide w-[60px]">Acciones</th>
         </tr>
       </thead>
-      <tbody>
-        <tr *ngFor="let proyecto of proyectos" class="even:bg-gray-50 hover:bg-blue-50">
-          <td class="px-4 py-3 text-sm text-gray-700">{{ proyecto.id }}</td>
-          <td class="px-4 py-3 text-sm text-gray-800">{{ proyecto.titulo }}</td>
-          <td class="px-4 py-3 text-sm text-gray-700">{{ proyecto.descripcion }}</td>
-          <td class="px-4 py-3 text-sm text-gray-700">{{ proyecto.fechaInicio | date:'dd MMM yyyy' }}</td>
-          <td class="px-4 py-3 text-sm text-gray-700">{{ proyecto.fechaFin | date:'dd MMM yyyy' }}</td>
 
-          <!-- 🔹 Estudiante -->
-          <td class="px-4 py-3 text-sm text-gray-700">
+      <tbody>
+        <tr *ngFor="let proyecto of proyectos" class="even:bg-gray-50 hover:bg-blue-50 transition">
+          
+          <!-- TÍTULO -->
+          <td class="px-2 py-2 text-gray-800 break-words">
+            {{ proyecto.titulo }}
+          </td>
+
+          <!-- DESCRIPCIÓN -->
+          <td class="px-2 py-2 text-gray-700 break-words">
+            {{ proyecto.descripcion }}
+          </td>
+
+          <!-- FECHAS -->
+          <td class="px-2 py-2 text-gray-700 whitespace-nowrap">
+            {{ proyecto.fechaInicio | date:'dd MMM yyyy' }}
+          </td>
+
+          <td class="px-2 py-2 text-gray-700 whitespace-nowrap">
+            {{ proyecto.fechaFin | date:'dd MMM yyyy' }}
+          </td>
+
+          <!-- ESTUDIANTE -->
+          <td class="px-2 py-2 text-gray-700 break-words">
             {{ proyecto.nombreEstudiante }}
           </td>
 
-          <!-- 🔹 Tutor -->
-          <td class="px-4 py-3 text-sm text-gray-700">
+          <!-- TUTOR -->
+          <td class="px-2 py-2 text-gray-700 break-words">
             {{ proyecto.nombreTutor }}
           </td>
 
-          <!-- 🔹 Creador -->
-          <td class="px-4 py-3 text-sm text-gray-700">
+          <!-- CREADOR -->
+          <td class="px-2 py-2 text-gray-700 break-words">
             {{ proyecto.nombreCreador }}
           </td>
 
-          <!-- Botón de actualizar -->
-          <td class="px-4 py-3 text-sm text-gray-700">
-            <button (click)="editarProyecto(proyecto.id)" class="bg-yellow-500 text-white px-4 py-2 rounded hover:bg-yellow-600">
-              Actualizar
+          <!-- BOTÓN -->
+          <td class="px-2 py-2 text-gray-700 text-center">
+            <button
+              (click)="editarProyecto(proyecto.id)"
+              class="bg-blue-600 text-white px-3 py-1.5 rounded hover:bg-blue-700 flex items-center justify-center text-xs"
+            >
+              ✏️
             </button>
           </td>
+
         </tr>
       </tbody>
+
     </table>
   </div>
 
@@ -60,6 +80,8 @@
     No hay proyectos registrados.
   </div>
 </div>
+
+
 
 
 
