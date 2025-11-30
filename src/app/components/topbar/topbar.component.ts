@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, OnInit } from '@angular/core';
+import { Component, ElementRef, EventEmitter, HostListener, OnInit, Output } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
 import { AuthResponse } from '../../models/auth-response.model';
 import { AuthService } from '../../services/auth.service';
@@ -12,8 +12,12 @@ import { AuthService } from '../../services/auth.service';
   styleUrls: ['./topbar.component.css']
 })
 export class TopbarComponent implements OnInit {
+
   showMenu = false;
   usuario?: AuthResponse;
+
+  // Evento para pedir al padre abrir el modal
+  @Output() abrirModalTarea = new EventEmitter<void>();
 
   constructor(
     private authService: AuthService,
@@ -23,6 +27,11 @@ export class TopbarComponent implements OnInit {
 
   ngOnInit(): void {
     this.usuario = this.authService.getUsuarioActual();
+  }
+
+  // Emite al padre
+  abrirModal() {
+    this.abrirModalTarea.emit();
   }
 
   toggleMenu() {
@@ -44,7 +53,6 @@ export class TopbarComponent implements OnInit {
     return this.usuario?.nombre?.charAt(0).toUpperCase() ?? 'U';
   }
 
- 
   get rol(): string {
     return this.usuario?.cargo?.nombreCargo?.toUpperCase() ?? '';
   }

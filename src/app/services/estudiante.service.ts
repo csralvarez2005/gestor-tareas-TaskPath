@@ -18,8 +18,8 @@ export interface PageEstudiante {
 })
 export class EstudianteService {
 
-  private apiUrl = 'http://localhost:4201/estudiantes';
-  private programasUrl = 'http://localhost:4201/programas';
+  private apiUrl = 'https://taskpathbackend.onrender.com/estudiantes';
+  private programasUrl = 'https://taskpathbackend.onrender.com/programas';
 
   constructor(private http: HttpClient) {}
 

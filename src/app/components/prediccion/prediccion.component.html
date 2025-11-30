@@ -1,0 +1,93 @@
+<div class="p-6">
+
+  <!-- TÍTULO -->
+  <h1 class="text-xl font-semibold text-gray-800 mb-4">
+    📊 Predicción de retraso de tareas
+  </h1>
+
+  <!-- BOTÓN GENERAR UNA NUEVA AL AZAR -->
+  <button
+    (click)="generarPrediccion()"
+    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md mb-4 text-sm font-medium"
+  >
+    🔄 Generar nueva predicción
+  </button>
+
+  <!-- TABLA DE LOS 30 REGISTROS -->
+  <div class="overflow-auto border rounded-lg shadow-sm mb-6">
+    <table class="min-w-full text-sm text-left text-gray-700">
+      <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+        <tr>
+          <th class="px-4 py-2">ID</th>
+          <th class="px-4 py-2">Tarea</th>
+          <th class="px-4 py-2">Estado</th>
+          <th class="px-4 py-2">Avance</th>
+          <th class="px-4 py-2">Prioridad</th>
+          <th class="px-4 py-2">Carrera</th>
+          <th class="px-4 py-2">Acción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr
+          *ngFor="let item of predicciones"
+          class="border-b hover:bg-gray-50"
+        >
+          <td class="px-4 py-2">{{ item.id }}</td>
+          <td class="px-4 py-2 font-medium">{{ item.nombreTarea }}</td>
+          <td class="px-4 py-2">{{ item.estado }}</td>
+          <td class="px-4 py-2">{{ item.avanceEstudiante }}</td>
+          <td class="px-4 py-2">{{ item.prioridad }}</td>
+          <td class="px-4 py-2">{{ item.carrera }}</td>
+
+          <td class="px-4 py-2">
+            <button
+              class="text-blue-600 hover:underline text-sm"
+              (click)="tarea = item; resultado = calcularPrediccion(item)"
+            >
+              Predecir
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- DETALLE DE LA PREDICCIÓN -->
+  <div *ngIf="tarea" class="bg-white shadow-md rounded-lg p-5 border">
+
+    <h2 class="text-lg font-semibold text-gray-800 mb-2">
+      📌 Tarea seleccionada
+    </h2>
+
+    <pre class="bg-gray-900 text-green-300 p-4 rounded text-xs overflow-auto mb-4">
+{{ tarea | json }}
+    </pre>
+
+    <h2 class="text-lg font-semibold text-gray-800 mb-1">
+      🧠 Resultado de predicción
+    </h2>
+
+    <div class="text-sm text-gray-700 leading-6">
+      <p><b>Probabilidad de retraso:</b> {{ resultado?.probRetraso }}%</p>
+      <p><b>Riesgo:</b>
+        <span [ngClass]="{
+            'text-red-600 font-bold': resultado?.riesgo === 'ALTO',
+            'text-yellow-600 font-bold': resultado?.riesgo === 'MEDIO',
+            'text-green-600 font-bold': resultado?.riesgo === 'BAJO'
+        }">
+          {{ resultado?.riesgo }}
+        </span>
+      </p>
+
+      <div class="mt-3">
+        <p class="font-semibold mb-1">📘 Explicación:</p>
+        <ul class="list-disc ml-6 text-gray-600">
+          <li *ngFor="let e of resultado?.explicacion">{{ e }}</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+

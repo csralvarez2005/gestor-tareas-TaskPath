@@ -38,11 +38,7 @@
   </div>
 
   <!-- Aquí agregas el modal de tarea, y lo mostrarás cuando isModalOpen sea true -->
-  <app-tarea-modal
-    *ngIf="isModalOpen"
-    [isModalOpen]="isModalOpen"
-    (close)="closeModal()">
-  </app-tarea-modal>
+
 </section>
   </div>
 
@@ -56,4 +52,5 @@
       <span class="ml-1 bg-gray-100 text-gray-500 text-[10px] font-medium px-1.5 py-0.5 rounded-full">0</span>
     </div>
   </div>
+  
 </section>

@@ -5,7 +5,7 @@ import { AuthResponse, Cargo } from '../models/auth-response.model';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private apiUrl = 'http://localhost:4201/auth'; 
+  private apiUrl = 'https://taskpathbackend.onrender.com/auth'; 
   private usuarioActual?: AuthResponse;
 
   constructor(private http: HttpClient) {

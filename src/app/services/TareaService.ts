@@ -7,32 +7,44 @@ import { Tarea } from '../models/tarea.model';
   providedIn: 'root'
 })
 export class TareaService {
-  private apiUrl = 'http://localhost:4201/tareas'; // Asegúrate de que la URL sea la correcta para tu API
 
-  constructor(private http: HttpClient) {}
+  private baseUrl = 'https://taskpathbackend.onrender.com/tareas';  // URL de tu backend
+
+ constructor(private http: HttpClient) {}
+
+  // Crear tarea
+  crearTarea(tarea: Tarea): Observable<Tarea> {
+    return this.http.post<Tarea>(this.baseUrl, tarea);
+  }
 
   // Obtener todas las tareas
-  getTareas(): Observable<Tarea[]> {
-    return this.http.get<Tarea[]>(this.apiUrl);
+  obtenerTodas(): Observable<Tarea[]> {
+    return this.http.get<Tarea[]>(this.baseUrl);
   }
 
   // Obtener tarea por ID
-  getTareaById(id: number): Observable<Tarea> {
-    return this.http.get<Tarea>(`${this.apiUrl}/${id}`);
+  obtenerPorId(id: number): Observable<Tarea> {
+    return this.http.get<Tarea>(`${this.baseUrl}/${id}`);
   }
 
-  // Crear una nueva tarea
-  createTarea(tarea: Tarea): Observable<Tarea> {
-    return this.http.post<Tarea>(this.apiUrl, tarea);
+  // Obtener tareas por estado
+  obtenerPorEstado(estado: string): Observable<Tarea[]> {
+    return this.http.get<Tarea[]>(`${this.baseUrl}/estado/${estado}`);
   }
 
-  // Actualizar una tarea existente
-  updateTarea(id: number, tarea: Tarea): Observable<Tarea> {
-    return this.http.put<Tarea>(`${this.apiUrl}/${id}`, tarea);
+  // Obtener tareas por estudiante
+  obtenerPorEstudiante(estudianteId: number): Observable<Tarea[]> {
+    return this.http.get<Tarea[]>(`${this.baseUrl}/estudiante/${estudianteId}`);
   }
 
-  // Eliminar una tarea
-  deleteTarea(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  // Eliminar tarea
+  eliminarTarea(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
+
+  // Actualizar tarea
+  actualizarTarea(id: number, tarea: Tarea): Observable<Tarea> {
+    return this.http.put<Tarea>(`${this.baseUrl}/${id}`, tarea);
+  }
+
 }

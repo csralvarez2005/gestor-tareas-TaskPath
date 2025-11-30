@@ -15,7 +15,7 @@ export class WebSocketService {
 
   initializeConnection() {
     // 🔹 URL COMPLETA Y CORRECTA DE TU BACKEND
-    const socket = new SockJS('http://localhost:4201/ws-notificaciones');
+    const socket = new SockJS('https://taskpathbackend.onrender.com/ws-notificaciones');
     this.client = Stomp.over(socket);
 
     this.client.onConnect = () => {

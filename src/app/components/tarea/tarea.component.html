@@ -1,0 +1,90 @@
+<div class="bg-blue-50 min-h-screen p-6">
+  <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-lg p-6 flex flex-col lg:flex-row gap-6">
+
+    <!-- 🧩 Container principal -->
+    <div class="w-full lg:w-2/3 bg-white p-4 rounded-md shadow space-y-4 border border-blue-100">
+
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-semibold text-blue-700">Crear tarea</h2>
+        <button class="text-xs text-blue-600 hover:underline">Repetir</button>
+      </div>
+
+      <div>
+        <label for="nombreTarea" class="block text-xs font-medium text-gray-700 mb-1">Nombre de la tarea <span class="text-red-500">*</span></label>
+        <input type="text" id="nombreTarea" [(ngModel)]="tareaNueva.nombreTarea" name="nombreTarea"
+          class="w-full border border-red-400 p-2 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Escribe el nombre de la tarea" required />
+      </div>
+
+      <div>
+        <label for="descripcion" class="block text-xs font-medium text-gray-700 mb-1">Descripción de la tarea</label>
+        <textarea id="descripcion" [(ngModel)]="tareaNueva.descripcion" name="descripcion"
+          class="w-full border p-2 rounded resize-none h-20 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          placeholder="Agrega detalles relevantes"></textarea>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" class="text-xs px-2 py-1 border rounded hover:bg-blue-100 text-blue-700 border-blue-300">Añadir subtarea</button>
+        <button type="button" class="text-xs px-2 py-1 border rounded hover:bg-blue-100 text-blue-700 border-blue-300">Adjuntar archivo</button>
+        <button type="button" class="text-xs px-2 py-1 border rounded hover:bg-blue-100 text-blue-700 border-blue-300">Añadir etiqueta</button>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" class="px-3 py-1 border rounded text-gray-600 hover:bg-gray-100 text-xs">Cancelar</button>
+        <button type="submit" class="px-3 py-1 bg-blue-600 text-white rounded hover:bg-blue-700 text-xs">Crear tarea</button>
+      </div>  
+    </div>
+
+    <!-- 📋 Container adicional -->
+    <div class="w-full lg:w-1/3 bg-blue-100 p-4 rounded-md shadow space-y-3 border border-blue-200">
+
+      <h3 class="text-xs font-semibold text-blue-800 mb-2">Detalles adicionales</h3>
+
+      <div class="space-y-2">
+<div>
+  <label for="proyectoTitulo" class="block text-xs font-medium text-blue-700 mb-1">Crear en</label>
+  <input type="text" id="proyectoTitulo"
+    [value]="getProyectoTitulo(tareaNueva.proyectoId)"
+    readonly
+    class="w-full border p-2 rounded text-xs border-blue-300 bg-gray-100 text-gray-700" />
+</div>
+
+        <div>
+          <label for="tipoTarea" class="block text-xs font-medium text-blue-700 mb-1">Tipo</label>
+          <input type="text" id="tipoTarea" [(ngModel)]="tareaNueva.tipoTarea" name="tipoTarea"
+            class="w-full border p-2 rounded text-xs border-blue-300" placeholder="Ej: Operational" />
+        </div>
+
+        <div>
+          <label for="estado" class="block text-xs font-medium text-blue-700 mb-1">Estado</label>
+          <input type="text" id="estado" [(ngModel)]="tareaNueva.estado" name="estado"
+            class="w-full border p-2 rounded text-xs border-blue-300" placeholder="Ej: New task" />
+        </div>
+
+        <div>
+          <label for="fechaAsignacion" class="block text-xs font-medium text-blue-700 mb-1">Programar esta tarea para</label>
+          <input type="date" id="fechaAsignacion" [(ngModel)]="tareaNueva.fechaAsignacion" name="fechaAsignacion"
+            class="w-full border p-2 rounded text-xs border-blue-300" />
+        </div>
+
+        <div>
+          <label for="tiempoEstimado" class="block text-xs font-medium text-blue-700 mb-1">Tiempo estimado</label>
+          <input type="number" id="tiempoEstimado" [(ngModel)]="tareaNueva.tiempoEstimado" name="tiempoEstimado"
+            class="w-full border p-2 rounded text-xs border-blue-300" placeholder="Ej: 0h" />
+        </div>
+
+        <div>
+          <label for="fechaVencimiento" class="block text-xs font-medium text-blue-700 mb-1">Fecha límite</label>
+          <input type="date" id="fechaVencimiento" [(ngModel)]="tareaNueva.fechaVencimiento" name="fechaVencimiento"
+            class="w-full border p-2 rounded text-xs border-blue-300" />
+        </div>
+
+        <div>
+          <label for="prioridad" class="block text-xs font-medium text-blue-700 mb-1">Prioridad</label>
+          <input type="text" id="prioridad" [(ngModel)]="tareaNueva.prioridad" name="prioridad"
+            class="w-full border p-2 rounded text-xs border-blue-300" placeholder="Ej: Ninguno" />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,24 +1,32 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { TareaModalComponent } from '../tarea-modal/tarea-modal.component';  // Importa el componente modal
+import { TopbarComponent } from '../topbar/topbar.component';
+
 
 @Component({
   selector: 'app-tasks',
   standalone: true,
-  imports: [TareaModalComponent,CommonModule],  // Asegúrate de agregarlo en el array 'imports'
+  imports: [CommonModule, TopbarComponent],
   templateUrl: './tasks.component.html',
   styleUrls: ['./tasks.component.css']
 })
 export class TasksComponent {
-  isModalOpen = false;  // Variable para controlar si el modal está abierto
 
-  // Método para abrir el modal
+  isModalOpen = false;
+  tareaSeleccionada: any = null;
+
+  // 👉 Recibido desde Topbar
   openModal() {
+    this.tareaSeleccionada = null;
     this.isModalOpen = true;
   }
 
-  // Método para cerrar el modal
   closeModal() {
+    this.isModalOpen = false;
+  }
+
+  onGuardado(tarea: any) {
+    console.log('Tarea guardada en tasks:', tarea);
     this.isModalOpen = false;
   }
 }

@@ -8,7 +8,7 @@ import { Programa } from '../models/programa.model';
 })
 export class ProgramaService {
 
-  private apiUrl = 'http://localhost:4201/programas'; 
+  private apiUrl = 'https://taskpathbackend.onrender.com/programas'; 
 
   constructor(private http: HttpClient) {}
 

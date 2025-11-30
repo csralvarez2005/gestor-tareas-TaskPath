@@ -8,6 +8,10 @@ import { EstudianteListComponent } from './components/estudiante-list/estudiante
 import { EstudianteFormComponent } from './components/estudiante-form/estudiante-form.component';
 import { CrearProyectoComponent } from './components/crear-proyecto/crear-proyecto.component';
 import { ListarProyectoComponent } from './components/listar-proyecto/listar-proyecto.component';
+import { TareaComponent } from './components/tarea/tarea.component';
+
+// 👉 Nuevo componente de predicción
+import { PrediccionComponent } from './components/prediccion/prediccion.component';
 
 // Layouts
 import { AuthLayoutComponent } from './layouts/auth-layout/auth-layout.component';
@@ -15,11 +19,9 @@ import { MainLayoutComponent } from './layouts/main-layout/main-layout.component
 
 // Guards
 import { AuthGuard } from './guards/auth.guard';
-import { TareaModalComponent } from './components/tarea-modal/tarea-modal.component';
 
 export const routes: Routes = [
 
- 
   {
     path: 'login',
     component: AuthLayoutComponent,
@@ -28,28 +30,32 @@ export const routes: Routes = [
     ]
   },
 
-
   {
     path: '',
     component: MainLayoutComponent,
     canActivate: [AuthGuard],
     children: [
       { path: 'tasks', component: TasksComponent },
+      { path: 'tarea', component: TareaComponent },
+
       { path: 'estudiantes', component: EstudianteListComponent },
       { path: 'estudiantes/nuevo', component: EstudianteFormComponent },
+
       { path: 'crear-proyecto', component: CrearProyectoComponent },
       { path: 'proyectos', component: ListarProyectoComponent },
-      { path: 'proyectos/editar/:id', component: CrearProyectoComponent },      
+      { path: 'proyectos/editar/:id', component: CrearProyectoComponent },
+
       { path: 'perfil/:id', component: PerfilComponent },
       { path: 'perfil/estudiante/:id', component: EstudianteFormComponent },
-      { path: 'crear-tarea', component: TareaModalComponent },     
+
+      // 👉 NUEVA RUTA: Módulo de predicción
+      { path: 'prediccion', component: PrediccionComponent },
+
       { path: '', redirectTo: 'tasks', pathMatch: 'full' }
     ]
   },
 
- { path: '**', redirectTo: '' }
+  { path: '**', redirectTo: '' }
 ];
-
-
 
 

@@ -8,9 +8,9 @@ import { EstudianteSimple } from '../models/EstudianteSimple'; // 👈 usamos el
 @Injectable({ providedIn: 'root' })
 export class ProyectoService {
   // ✅ URL base que debe apuntar al controlador del backend
-  private baseUrl = 'http://localhost:4201/proyectos';
-  private estudiantesUrl = 'http://localhost:4201/estudiantes'; // Este URL puede variar dependiendo del backend
-  private programasUrl = 'http://localhost:4201/programas/activos';  // ✅ URL corregida para los programas activos
+  private baseUrl = 'https://taskpathbackend.onrender.com/proyectos';
+  private estudiantesUrl = 'https://taskpathbackend.onrender.com/estudiantes'; // Este URL puede variar dependiendo del backend
+  private programasUrl = 'https://taskpathbackend.onrender.com//programas/activos';  // ✅ URL corregida para los programas activos
 
   constructor(private http: HttpClient) {}
 

@@ -8,7 +8,7 @@ import { Cargo } from '../models/cargo.model';
 })
 export class CargoService {
 
-  private apiUrl = 'http://localhost:4201/cargos'; 
+  private apiUrl = 'https://taskpathbackend.onrender.com/cargos'; 
 
   constructor(private http: HttpClient) {}
 

@@ -1,9 +1,7 @@
 <header class="flex items-center justify-between bg-white border-b px-3 py-2 text-[13px] leading-tight">
   <!-- Botones de vista -->
   <div class="flex items-center gap-1.5">
-    <button class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-[12px] font-medium">
-      + Crear
-    </button>
+
     <button class="text-[12px] font-medium px-2 py-1 border rounded-md hover:bg-gray-50">
       Tabla
     </button>
@@ -65,43 +63,42 @@
           </ng-template>
           <p class="text-[13px] font-medium">{{ usuario?.nombre }}</p>
         </div>
-  <ul class="py-1 text-[13px]">
-<li *ngIf="rol === 'ESTUDIANTE'"
-    class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
-    [routerLink]="['/perfil/estudiante', usuario?.id]"
-    (click)="closeMenu()">
-  <i class="fa-solid fa-user text-gray-500 w-4"></i>
-  Configuración del perfil
-</li>
 
-  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
-    <i class="fa-solid fa-palette text-gray-500 w-4"></i>
-    Tema
-  </li>
+        <ul class="py-1 text-[13px]">
+          <li *ngIf="rol === 'ESTUDIANTE'"
+              class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer"
+              [routerLink]="['/perfil/estudiante', usuario?.id]"
+              (click)="closeMenu()">
+            <i class="fa-solid fa-user text-gray-500 w-4"></i>
+            Configuración del perfil
+          </li>
 
-  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
-    <i class="fa-solid fa-clock-rotate-left text-gray-500 w-4"></i>
-    Últimas actualizaciones
-  </li>
+          <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+            <i class="fa-solid fa-palette text-gray-500 w-4"></i>
+            Tema
+          </li>
 
-  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
-    <i class="fa-solid fa-road text-gray-500 w-4"></i>
-    Hoja de ruta del producto
-  </li>
+          <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+            <i class="fa-solid fa-clock-rotate-left text-gray-500 w-4"></i>
+            Últimas actualizaciones
+          </li>
 
-  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
-    <i class="fa-solid fa-circle-question text-gray-500 w-4"></i>
-    Soporte
-  </li>
+          <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+            <i class="fa-solid fa-road text-gray-500 w-4"></i>
+            Hoja de ruta del producto
+          </li>
 
-  <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer text-red-600"
-      (click)="logout()">
-    <i class="fa-solid fa-right-from-bracket w-4"></i>
-    Cerrar sesión
-  </li>
-</ul>
+          <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer">
+            <i class="fa-solid fa-circle-question text-gray-500 w-4"></i>
+            Soporte
+          </li>
 
-
+          <li class="flex items-center gap-2 px-3 py-2 hover:bg-gray-100 cursor-pointer text-red-600"
+              (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket w-4"></i>
+            Cerrar sesión
+          </li>
+        </ul>
       </div>
     </div>
   </div>

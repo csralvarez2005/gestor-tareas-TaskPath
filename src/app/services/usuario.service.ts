@@ -7,7 +7,7 @@ import { Usuario } from '../models/usuario.model';
   providedIn: 'root'
 })
 export class UsuarioService {
-  private apiUrl = 'http://localhost:4201/usuarios'; 
+  private apiUrl = 'https://taskpathbackend.onrender.com/usuarios'; 
 
   constructor(private http: HttpClient) {}
 
